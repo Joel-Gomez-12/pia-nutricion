@@ -37,6 +37,12 @@ export function AppProfile() {
   const [saving,       setSaving]       = useState(false)
   const [saved,        setSaved]        = useState(false)
 
+  // Password change
+  const [newPw,     setNewPw]     = useState('')
+  const [confirmPw, setConfirmPw] = useState('')
+  const [pwSaving,  setPwSaving]  = useState(false)
+  const [pwMsg,     setPwMsg]     = useState<{ ok: boolean; text: string } | null>(null)
+
   // ── Init ──────────────────────────────────────────────────────────────────
 
   useEffect(() => {
@@ -99,6 +105,31 @@ export function AppProfile() {
     setSaving(false)
     setSaved(true)
     setTimeout(() => setSaved(false), 2500)
+  }
+
+  // ── Change password ───────────────────────────────────────────────────────
+
+  async function handleChangePassword() {
+    if (newPw.length < 6) {
+      setPwMsg({ ok: false, text: 'La contraseña debe tener al menos 6 caracteres.' })
+      return
+    }
+    if (newPw !== confirmPw) {
+      setPwMsg({ ok: false, text: 'Las contraseñas no coinciden.' })
+      return
+    }
+    setPwSaving(true)
+    setPwMsg(null)
+    const { error } = await supabase.auth.updateUser({ password: newPw })
+    setPwSaving(false)
+    if (error) {
+      setPwMsg({ ok: false, text: error.message })
+    } else {
+      setNewPw('')
+      setConfirmPw('')
+      setPwMsg({ ok: true, text: '¡Contraseña guardada! Ya puedes entrar con email y contraseña.' })
+      setTimeout(() => setPwMsg(null), 4000)
+    }
   }
 
   // ── Sign out ──────────────────────────────────────────────────────────────
@@ -166,6 +197,43 @@ export function AppProfile() {
                 {opt.label}
               </button>
             ))}
+          </div>
+        </div>
+
+        {/* Contraseña */}
+        <div className="profil-section">
+          <p className="profil-section-title">🔑 Establece tu contraseña</p>
+          <p className="profil-section-sub">Así podrás entrar con email y contraseña sin esperar un enlace.</p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
+            <input
+              className="form-input"
+              type="password"
+              placeholder="Nueva contraseña (mín. 6 caracteres)"
+              value={newPw}
+              onChange={e => setNewPw(e.target.value)}
+              autoComplete="new-password"
+            />
+            <input
+              className="form-input"
+              type="password"
+              placeholder="Repite la contraseña"
+              value={confirmPw}
+              onChange={e => setConfirmPw(e.target.value)}
+              autoComplete="new-password"
+            />
+            {pwMsg && (
+              <div className={pwMsg.ok ? 'alert-success' : 'alert-error'} style={{ marginBottom: 0 }}>
+                {pwMsg.ok ? '✅' : '⚠️'} {pwMsg.text}
+              </div>
+            )}
+            <button
+              className="btn-primary"
+              onClick={handleChangePassword}
+              disabled={pwSaving || !newPw || !confirmPw}
+              style={{ marginTop: 2 }}
+            >
+              {pwSaving ? '⏳ Guardando...' : 'Cambiar contraseña'}
+            </button>
           </div>
         </div>
 
