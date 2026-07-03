@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Recordatorios · Componente PIAITIC</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--tl:#4A8B3B;--tld:#356A29;--gd:#B8922E;--ink:#100E0B;--sft:#5A5149;--mut:#857870;--pbg:#ECE5DD;--white:#fff;--bdr:#D4C8B8;
+--e-diet:#DCEFD4;--e-ex:#E0EBF5;--e-tx:#EBE4F5;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:'DM Sans',sans-serif;background:#14140F;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:14px;}
+.note{color:rgba(255,255,255,.6);font-size:13px;max-width:360px;text-align:center;line-height:1.5;}
+.note b{color:var(--gd);}
+.phone{width:360px;height:760px;background:var(--pbg);border-radius:42px;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 40px 80px rgba(0,0,0,.5);}
+.sbar{background:var(--tl);padding:14px 22px 8px;display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:rgba(255,255,255,.85);}
+.screens{flex:1;overflow:hidden;position:relative;}
+.sc{display:none;height:100%;overflow-y:auto;flex-direction:column;}
+.sc.on{display:flex;}
+.sc::-webkit-scrollbar{display:none;}
+.hdr{background:var(--tl);padding:16px 18px 24px;color:#fff;}
+.hd-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.hl{font-size:11px;opacity:.65;letter-spacing:.08em;text-transform:uppercase;}
+.ht{font-size:1.5rem;font-weight:900;font-family:'Playfair Display',serif;line-height:1.1;margin-top:3px;}
+.hs{font-size:12px;opacity:.8;margin-top:4px;}
+.hi{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;}
+.pad{padding:14px 16px 22px;}
+.rd-back{font-size:13px;opacity:.85;cursor:pointer;margin-bottom:8px;}
+.slbl{font-size:11px;font-weight:700;letter-spacing:.09em;color:var(--mut);margin:4px 0 9px;text-transform:uppercase;}
+.rem-intro{background:var(--tld);border-radius:15px;padding:15px;color:#fff;margin-bottom:14px;display:flex;gap:12px;align-items:center;cursor:pointer;}
+.rem-intro .ri-e{font-size:24px;}
+.rem-intro .ri-t{font-size:13.5px;font-weight:700;}
+.rem-intro .ri-s{font-size:11.5px;opacity:.85;margin-top:2px;}
+.try-btn{width:100%;background:var(--gd);color:#fff;border:none;border-radius:12px;padding:13px;font-size:13.5px;font-weight:700;cursor:pointer;margin-bottom:16px;}
+.rem{background:var(--white);border:1px solid var(--bdr);border-radius:13px;padding:11px 12px;margin-bottom:8px;display:flex;align-items:center;gap:12px;}
+.rem.off{opacity:.5;}
+.rem-ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.e-diet{background:var(--e-diet);}.e-ex{background:var(--e-ex);}.e-tx{background:var(--e-tx);}
+.rem-n{font-size:13.5px;font-weight:600;color:var(--ink);}
+.rem-b{font-size:11px;color:var(--mut);margin-top:1px;}
+.rem-time{font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;color:var(--tl);margin-left:auto;}
+.sw{width:42px;height:25px;border-radius:50px;background:var(--bdr);position:relative;flex-shrink:0;cursor:pointer;transition:background .2s;}
+.sw.on{background:var(--tl);}
+.sw::after{content:'';position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 4px rgba(0,0,0,.25);}
+.sw.on::after{left:19px;}
+.foot{font-size:11px;color:var(--mut);text-align:center;line-height:1.5;margin-top:8px;}
+.card{background:var(--white);border:1px solid var(--bdr);border-radius:14px;padding:14px;margin-bottom:11px;font-size:13px;color:var(--sft);}
+.push{position:absolute;top:10px;left:10px;right:10px;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-radius:18px;padding:11px 13px;display:flex;gap:11px;align-items:flex-start;box-shadow:0 14px 38px rgba(0,0,0,.3);z-index:60;transform:translateY(-160%);transition:transform .45s cubic-bezier(.2,.9,.3,1.25);cursor:pointer;}
+.push.show{transform:translateY(0);}
+.push-ic{width:38px;height:38px;border-radius:10px;background:var(--tl);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.push-b{flex:1;min-width:0;}
+.push-hd{display:flex;justify-content:space-between;font-size:10px;color:var(--mut);margin-bottom:2px;}
+.push-hd b{font-weight:700;color:var(--sft);}
+.push-t{font-size:13px;font-weight:700;color:var(--ink);}
+.push-m{font-size:12px;color:var(--sft);margin-top:1px;}
+</style>
+</head>
+<body>
+<div class="note"><b>Componente de Recordatorios · PIAITIC.</b> Toca la campana o "Probar un aviso". Cambia un interruptor para ver el push de esa categoría.</div>
+<div class="phone">
+  <div class="sbar"><span>9:41</span><span>●●● Wi-Fi 100%</span></div>
+  <div class="screens">
+
+    <div class="sc on" id="s-home">
+      <div class="hdr"><div class="hd-top"><div>
+        <div class="hl">MARTES · BUENAS NOCHES</div><div class="ht">Hola, Carla</div><div class="hs">Vas por buen camino.</div>
+      </div><div class="hi" onclick="openReminders()">🔔</div></div></div>
+      <div class="pad">
+        <div class="rem-intro" onclick="openReminders()"><span class="ri-e">🔔</span><div style="flex:1;"><div class="ri-t">Avisos activados</div><div class="ri-s">Próximo: Comida · 14:00</div></div><span style="opacity:.7;">›</span></div>
+        <div class="card">Esta es una pantalla de inicio de ejemplo. Las tres entradas al sistema de avisos son: la <b>campana</b> de arriba, este <b>banner</b> y una fila en Ajustes.</div>
+      </div>
+    </div>
+
+    <div class="sc" id="s-recordatorios">
+      <div class="hdr"><div class="hd-top"><div>
+        <div class="rd-back" onclick="go('home')">‹ Inicio</div>
+        <div class="hl">NO TE PIERDAS NADA</div><div class="ht">Recordatorios</div><div class="hs">Comidas, ejercicio y tratamiento, a su hora</div>
+      </div></div></div>
+      <div class="pad">
+        <div class="rem-intro"><span class="ri-e">🔔</span><div><div class="ri-t">Tu plan, sin pensar</div><div class="ri-s">Te avisamos cuando toca. Comer 5 veces al día es fácil si la app te lo recuerda.</div></div></div>
+        <button class="try-btn" onclick="demoPush()">🔔 Probar un aviso ahora</button>
+        <div id="rem-list"></div>
+        <div class="foot">Los avisos llegan como notificación al móvil, aunque la app esté cerrada.</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="push" id="push">
+    <div class="push-ic" id="push-ic">🥗</div>
+    <div class="push-b">
+      <div class="push-hd"><b>PIA NUTRICIÓN · CLÍNICA VITAL</b><span>ahora</span></div>
+      <div class="push-t" id="push-t">—</div>
+      <div class="push-m" id="push-m">—</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const GROUPS={comidas:'Comidas',ejercicio:'Ejercicio',tratamiento:'Tratamiento',agua:'Hidratación'};
+const TITLES={comidas:'🍽 Es la hora de comer',ejercicio:'🏃 Toca moverse',tratamiento:'💊 Tu toma de ahora',agua:'💧 Bebe agua'};
+let reminders=[
+ {g:'comidas',ic:'🌅',c:'e-diet',n:'Desayuno',time:'08:00',on:true,body:'Tostada con aguacate y huevo'},
+ {g:'comidas',ic:'🥪',c:'e-diet',n:'Media mañana',time:'11:30',on:true,body:'Fruta + un puñado de frutos secos'},
+ {g:'comidas',ic:'🥗',c:'e-diet',n:'Comida',time:'14:00',on:true,body:'Bowl de quinoa, pollo y aguacate'},
+ {g:'comidas',ic:'🍎',c:'e-diet',n:'Merienda',time:'17:30',on:true,body:'Yogur de coco con frutos rojos'},
+ {g:'comidas',ic:'🌙',c:'e-diet',n:'Cena',time:'21:00',on:true,body:'Salmón con brócoli y boniato'},
+ {g:'ejercicio',ic:'🏃',c:'e-ex',n:'Rutina de ejercicio',time:'18:00',on:true,body:'Tren inferior + cardio · 35 min'},
+ {g:'tratamiento',ic:'🐟',c:'e-tx',n:'Omega-3',time:'08:30',on:true,body:'1 cápsula con el desayuno'},
+ {g:'tratamiento',ic:'🌙',c:'e-tx',n:'Magnesio',time:'22:00',on:false,body:'1 cápsula antes de dormir'},
+ {g:'agua',ic:'💧',c:'e-ex',n:'Recordatorio de agua',time:'cada 2h',on:true,body:'Bebe un vaso de agua'}
+];
+function go(id){document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));document.getElementById('s-'+id).classList.add('on');}
+function renderReminders(){
+  const box=document.getElementById('rem-list');
+  box.innerHTML=Object.keys(GROUPS).map(g=>{
+    const items=reminders.filter(r=>r.g===g);if(!items.length)return '';
+    return `<div class="slbl">${GROUPS[g]}</div>`+items.map(r=>{const i=reminders.indexOf(r);
+      return `<div class="rem ${r.on?'':'off'}"><div class="rem-ic ${r.c}">${r.ic}</div><div style="flex:1;min-width:0;"><div class="rem-n">${r.n}</div><div class="rem-b">${r.body}</div></div><div class="rem-time">${r.time}</div><div class="sw ${r.on?'on':''}" onclick="toggleRem(${i})"></div></div>`;}).join('');
+  }).join('');
+}
+function toggleRem(i){reminders[i].on=!reminders[i].on;renderReminders();if(reminders[i].on)pushNotif(reminders[i]);}
+let remDemoed=false;
+function openReminders(){go('recordatorios');renderReminders();if(!remDemoed){remDemoed=true;setTimeout(demoPush,1200);}}
+function demoPush(){pushNotif(reminders.find(r=>r.on)||reminders[0]);}
+let pushTimer;
+function pushNotif(r){
+  const p=document.getElementById('push');
+  document.getElementById('push-ic').textContent=r.ic;
+  document.getElementById('push-t').textContent=TITLES[r.g];
+  document.getElementById('push-m').textContent=r.n+' · '+r.body;
+  p.onclick=function(){hidePush();go('recordatorios');};
+  p.classList.add('show');
+  try{if(navigator.vibrate)navigator.vibrate(40);}catch(e){}
+  clearTimeout(pushTimer);pushTimer=setTimeout(hidePush,4500);
+}
+function hidePush(){document.getElementById('push').classList.remove('show');}
+renderReminders();
+</script>
+</body>
+</html>

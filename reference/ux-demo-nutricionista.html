@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>PIA Nutrición — Panel Nutricionista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tl:#4A8B3B;--tl2:#6BAF5C;--tld:#356A29;--tlx:#DCEFD4;
+  --gd:#B8922E;--gdl:#E5CE82;
+  --ink:#100E0B;--sft:#5A5149;--mut:#857870;
+  --crd:#E5DDD5;--bdr:#D4C8B8;--pbg:#ECE5DD;--white:#FFFFFF;
+  --ckk:#C0633A;--ckkx:#FBE6D9;
+  --ex:#3C6E9E;--exx:#E0EBF5;
+  --tx:#7A5BA8;--txx:#EBE4F5;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;height:-webkit-fill-available;height:100dvh;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;}
+h1,h2,.ht,.hn,.d-logo{font-family:'Playfair Display',Georgia,serif;}
+input,textarea,button,select{-webkit-appearance:none;appearance:none;font-family:inherit;}
+
+body{background:#14140F;background-image:radial-gradient(ellipse 60% 50% at 20% 50%,rgba(74,139,59,.15) 0%,transparent 60%),radial-gradient(ellipse 40% 60% at 80% 30%,rgba(184,146,46,.1) 0%,transparent 50%);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;min-height:-webkit-fill-available;min-height:100dvh;padding:2rem 1rem;}
+
+/* ── Desktop bar ── */
+.desktop-bar{width:100%;max-width:900px;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1rem;margin-bottom:1.5rem;gap:1rem;flex-wrap:wrap;}
+.d-logo{font-size:1.2rem;font-weight:900;color:var(--white);letter-spacing:-.02em;}
+.d-logo span{color:var(--gd);}
+.d-tag{font-size:.72rem;color:rgba(255,255,255,.4);letter-spacing:.12em;margin-top:2px;font-family:'DM Sans',sans-serif;}
+.d-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.d-user{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:50px;padding:.35rem .9rem .35rem .5rem;}
+.d-av{width:24px;height:24px;border-radius:50%;background:var(--tl);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:11px;color:#fff;}
+.d-user-n{font-size:.78rem;font-weight:600;color:rgba(255,255,255,.85);}
+.d-notif{position:relative;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:.35rem .9rem;font-size:.78rem;font-weight:600;color:rgba(255,255,255,.75);cursor:pointer;}
+.d-notif-dot{width:7px;height:7px;border-radius:50%;background:#FF6B6B;position:absolute;top:3px;right:8px;}
+.d-btn{background:var(--tl);border:none;color:#fff;border-radius:50px;padding:.35rem 1rem;font-size:.78rem;font-weight:700;cursor:pointer;}
+.d-btn:hover{background:var(--tld);}
+
+/* ── Phone frame ── */
+.phone-wrap{display:flex;align-items:flex-start;width:100%;max-width:900px;justify-content:center;}
+.phone{width:390px;flex-shrink:0;height:800px;background:var(--pbg);border-radius:44px;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px rgba(0,0,0,.5),0 0 0 8px rgba(255,255,255,.04);}
+.sbar{background:var(--tl);padding:14px 22px 8px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;color:rgba(255,255,255,.85);flex-shrink:0;position:relative;}
+.notch{width:100px;height:30px;background:var(--ink);border-radius:0 0 20px 20px;position:absolute;top:0;left:50%;transform:translateX(-50%);}
+.screens{flex:1;overflow:hidden;position:relative;}
+.sc{display:none;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;flex-direction:column;background:var(--pbg);}
+.sc.on{display:flex;}
+.sc::-webkit-scrollbar{display:none;}
+
+/* ── Bottom nav ── */
+.bn{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--bdr);background:var(--white);flex-shrink:0;padding:8px 4px 12px;position:relative;}
+.nb{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;font-size:10px;color:var(--mut);padding:4px 0;transition:color .15s;}
+.nb.on{color:var(--tl);}
+.ni{font-size:20px;line-height:1;}
+.nd{width:4px;height:4px;border-radius:50%;background:var(--tl);opacity:0;}
+.nb.on .nd{opacity:1;}
+.nb-badge{background:#FF6B6B;color:#fff;font-size:8px;font-weight:700;border-radius:50px;padding:1px 4px;margin-left:auto;position:relative;top:-2px;}
+
+/* ── Screen header ── */
+.hdr{background:var(--tl);padding:16px 18px 22px;color:#fff;flex-shrink:0;}
+.hdr.compact{padding:14px 18px 16px;}
+.hd-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.hl{font-size:11px;opacity:.65;letter-spacing:.08em;margin-bottom:3px;text-transform:uppercase;}
+.ht{font-size:1.5rem;font-weight:900;line-height:1.1;}
+.hs{font-size:12px;opacity:.78;margin-top:4px;}
+.hi{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;flex-shrink:0;position:relative;}
+.hi-dot{width:9px;height:9px;border-radius:50%;background:#FF6B6B;position:absolute;top:-2px;right:-2px;border:2px solid var(--tl);}
+
+/* ── Common padding ── */
+.pad{padding:14px 16px 22px;}
+
+/* ── Section labels ── */
+.slbl{font-size:11px;font-weight:700;letter-spacing:.09em;color:var(--mut);margin:4px 0 9px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;}
+.slbl .more{font-size:10px;color:var(--tl);cursor:pointer;text-transform:none;letter-spacing:0;font-weight:600;background:none;border:none;padding:0;}
+
+/* ── Card ── */
+.crd{background:var(--white);border:1px solid var(--bdr);border-radius:14px;padding:13px;margin-bottom:11px;}
+
+/* ── Stats 2×2 ── */
+.stats2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:13px;}
+.stat-card{background:var(--white);border:1px solid var(--bdr);border-radius:14px;padding:13px 12px;}
+.stat-ic{font-size:20px;margin-bottom:5px;}
+.stat-v{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:var(--ink);line-height:1;}
+.stat-l{font-size:10px;color:var(--mut);margin-top:3px;text-transform:uppercase;letter-spacing:.05em;}
+.stat-tr{font-size:10.5px;margin-top:5px;font-weight:600;color:var(--mut);}
+.stat-tr.up{color:var(--tl);}
+
+/* ── Alert banner ── */
+.alert-b{border-radius:13px;padding:11px 13px;margin-bottom:9px;display:flex;gap:9px;align-items:flex-start;}
+.alert-b.warn{background:var(--ckkx);border:1px solid #EDC4AE;}
+.alert-b.info{background:var(--exx);border:1px solid #A9C6E0;}
+.alert-b.ok{background:var(--tlx);border:1px solid var(--tl2);}
+.alert-b .ae{font-size:18px;}
+.alert-b .at{font-size:12.5px;font-weight:600;color:var(--ckk);line-height:1.3;}
+.alert-b.info .at{color:var(--ex);}
+.alert-b.ok .at{color:var(--tl);}
+.alert-b .as{font-size:11px;color:#A04E28;margin-top:2px;line-height:1.3;}
+.alert-b.info .as{color:#2A5A7E;}
+.alert-b.ok .as{color:var(--tld);}
+.alert-ar{margin-left:auto;opacity:.5;font-size:16px;flex-shrink:0;}
+
+/* ── Patient list item ── */
+.pat-item{background:var(--white);border:1px solid var(--bdr);border-radius:13px;padding:11px 12px;margin-bottom:8px;display:flex;align-items:center;gap:11px;cursor:pointer;transition:all .15s;}
+.pat-item:hover{border-color:var(--tl);}
+.pat-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:17px;color:#fff;flex-shrink:0;}
+.pat-av.hi{background:linear-gradient(135deg,var(--tl2),var(--tl));}
+.pat-av.md{background:linear-gradient(135deg,#E8C97A,var(--gd));}
+.pat-av.lo{background:linear-gradient(135deg,#E88B6B,var(--ckk));}
+.pat-av.nw{background:linear-gradient(135deg,#7BB5D8,var(--ex));}
+.pat-nm{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.2;}
+.pat-meta{font-size:11px;color:var(--mut);margin-top:2px;}
+.adh-pill{margin-left:auto;font-size:10.5px;font-weight:700;border-radius:50px;padding:4px 10px;flex-shrink:0;}
+.adh-pill.hi{background:var(--tlx);color:var(--tl);}
+.adh-pill.md{background:#FEF3C7;color:#B7791F;}
+.adh-pill.lo{background:var(--ckkx);color:var(--ckk);}
+.adh-pill.nw{background:var(--exx);color:var(--ex);}
+
+/* ── Segmented control ── */
+.seg{display:flex;background:var(--crd);border-radius:50px;padding:4px;margin:0 16px;}
+.seg-b{flex:1;text-align:center;padding:8px 4px;border-radius:50px;font-size:12.5px;font-weight:600;color:var(--sft);cursor:pointer;transition:all .15s;}
+.seg-b.on{background:var(--white);color:var(--tl);box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.subview{display:none;}
+.subview.on{display:block;}
+
+/* ── Ficha header card ── */
+.ficha-card{background:var(--tld);border-radius:16px;padding:15px;margin-bottom:13px;color:#fff;}
+.ficha-row{display:flex;align-items:center;gap:12px;}
+.ficha-av{width:50px;height:50px;border-radius:14px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:22px;color:#fff;flex-shrink:0;}
+.ficha-nm{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:900;}
+.ficha-meta{font-size:11.5px;opacity:.85;margin-top:2px;}
+.ficha-stats{display:flex;gap:10px;margin-top:11px;}
+.fs{flex:1;text-align:center;background:rgba(255,255,255,.13);border-radius:10px;padding:9px 6px;}
+.fs-v{font-family:'Playfair Display',serif;font-weight:900;font-size:1.2rem;line-height:1;}
+.fs-l{font-size:9.5px;opacity:.75;text-transform:uppercase;letter-spacing:.05em;margin-top:3px;}
+.ftags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.ftag{background:rgba(255,255,255,.16);border-radius:50px;padding:4px 10px;font-size:11px;font-weight:600;}
+
+/* ── Back header row ── */
+.back-row{display:flex;align-items:center;gap:8px;padding:12px 16px 8px;flex-shrink:0;}
+.back-btn{background:none;border:none;font-size:16px;color:var(--tl);cursor:pointer;display:flex;align-items:center;gap:4px;font-weight:600;font-size:13.5px;padding:0;}
+.back-btn::before{content:'‹';font-size:18px;font-weight:700;line-height:1;}
+
+/* ── Form elements ── */
+.fg{margin-bottom:12px;}
+.fl{font-size:11px;font-weight:700;letter-spacing:.07em;color:var(--mut);text-transform:uppercase;margin-bottom:5px;display:block;}
+.fi{width:100%;border:1.5px solid var(--bdr);border-radius:10px;padding:9px 13px;font-size:13.5px;color:var(--ink);background:var(--white);outline:none;}
+.fi:focus{border-color:var(--tl);}
+textarea.fi{resize:vertical;min-height:75px;}
+
+/* ── Meal slot ── */
+.meal-slot{background:var(--white);border:1.5px dashed var(--bdr);border-radius:12px;padding:11px 13px;margin-bottom:7px;display:flex;align-items:center;gap:10px;cursor:pointer;}
+.meal-slot.filled{border-style:solid;}
+.meal-slot:active{border-color:var(--tl);background:var(--tlx);}
+.ms-time{font-size:10.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;width:52px;flex-shrink:0;}
+.ms-name{font-size:13px;font-weight:600;color:var(--ink);flex:1;line-height:1.3;}
+.ms-sub{font-size:10.5px;color:var(--mut);margin-top:2px;}
+.ms-ic{color:var(--mut);font-size:18px;flex-shrink:0;}
+
+/* ── Recipe card ── */
+.rcard{background:var(--white);border:1px solid var(--bdr);border-radius:14px;padding:13px;margin-bottom:11px;cursor:pointer;}
+.rc-nm{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--ink);line-height:1.25;}
+.rc-desc{font-size:11.5px;color:var(--mut);margin-top:4px;line-height:1.4;}
+.rc-meta{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap;}
+.rm{font-size:10.5px;font-weight:600;color:var(--sft);background:var(--pbg);border-radius:50px;padding:3px 9px;}
+.macrobar{display:flex;height:5px;border-radius:50px;overflow:hidden;margin-top:9px;}
+.macrobar .mp{background:#E47B7B;}.macrobar .mc{background:var(--gd);}.macrobar .mg{background:var(--tl2);}
+.rtags{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap;}
+.tg{font-size:9.5px;font-weight:600;border-radius:50px;padding:2px 8px;text-transform:uppercase;letter-spacing:.03em;}
+.tg.ok{background:var(--tlx);color:var(--tl);}
+.tg.bl{background:var(--exx);color:var(--ex);}
+
+/* ── Tip card ── */
+.tip-card{background:var(--white);border:1px solid var(--bdr);border-radius:13px;padding:12px;margin-bottom:9px;display:flex;gap:11px;align-items:flex-start;}
+.tip-ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.tip-nm{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.2;}
+.tip-body{font-size:11.5px;color:var(--sft);margin-top:3px;line-height:1.4;}
+.tip-tags{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap;align-items:center;}
+.tip-assign{margin-left:auto;background:var(--tlx);color:var(--tl);border:none;border-radius:50px;padding:4px 12px;font-size:11px;font-weight:700;flex-shrink:0;}
+
+/* ── Template card ── */
+.tmpl-card{background:var(--white);border:1px solid var(--bdr);border-radius:14px;padding:13px;margin-bottom:11px;cursor:pointer;}
+.tmpl-nm{font-family:'Playfair Display',serif;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.25;}
+.tmpl-desc{font-size:11.5px;color:var(--mut);margin-top:4px;line-height:1.4;}
+.tmpl-stats{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap;}
+
+/* ── Chat list item ── */
+.chat-item{display:flex;align-items:center;gap:11px;padding:12px 16px;border-bottom:1px solid var(--bdr);cursor:pointer;}
+.chat-item:active{background:var(--pbg);}
+.chat-item:last-child{border-bottom:none;}
+.c-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:17px;color:#fff;flex-shrink:0;position:relative;}
+.c-dot{width:9px;height:9px;border-radius:50%;position:absolute;bottom:-1px;right:-1px;border:2px solid #fff;}
+.c-nm{font-size:13.5px;font-weight:600;color:var(--ink);}
+.c-prev{font-size:11.5px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;}
+.c-time{font-size:10px;color:var(--mut);margin-left:auto;flex-shrink:0;}
+.c-unread{width:18px;height:18px;border-radius:50%;background:var(--tl);color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:4px;}
+
+/* ── Chat messages ── */
+.cmsg{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:10px;}
+.cmsg::-webkit-scrollbar{display:none;}
+.mrow{max-width:82%;align-self:flex-start;}
+.mrow.self{align-self:flex-end;text-align:right;}
+.msndr{font-size:10px;font-weight:700;color:var(--mut);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em;}
+.msg{padding:10px 14px;border-radius:16px;font-size:13px;line-height:1.5;display:inline-block;text-align:left;}
+.msg.am{background:var(--white);border:1px solid var(--bdr);color:var(--ink);border-bottom-left-radius:4px;}
+.msg.me{background:var(--tl);color:#fff;border-bottom-right-radius:4px;}
+.cinbar{padding:11px 14px;background:var(--white);border-top:1px solid var(--bdr);display:flex;gap:9px;align-items:center;flex-shrink:0;}
+.cinp{flex:1;border:1.5px solid var(--bdr);border-radius:50px;padding:9px 16px;font-size:13px;color:var(--ink);background:var(--pbg);outline:none;}
+.csnd{width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;background:var(--tl);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;}
+
+/* ── Progress log (simple bar) ── */
+.log-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bdr);}
+.log-row:last-child{border-bottom:none;}
+.log-date{font-size:11px;color:var(--mut);width:62px;flex-shrink:0;}
+.log-pct{font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;width:42px;flex-shrink:0;}
+.log-bar{flex:1;height:5px;background:var(--crd);border-radius:50px;overflow:hidden;}
+.log-bar-f{height:100%;border-radius:50px;}
+.log-mood{font-size:15px;width:20px;text-align:center;}
+
+/* ── Daily log card (diario de adherencia) ── */
+.dl-card{background:var(--white);border:1px solid var(--bdr);border-radius:13px;padding:11px 12px;margin-bottom:8px;}
+.dl-card.alert{border-color:#EDC4AE;background:var(--ckkx);}
+.dl-hdr{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.dl-date{font-size:11px;color:var(--mut);flex:1;}
+.dl-pct{font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;}
+.dl-mood{font-size:16px;flex-shrink:0;}
+.dl-checks{display:flex;gap:6px;flex-wrap:wrap;}
+.dl-ck{font-size:10.5px;font-weight:700;border-radius:50px;padding:3px 9px;display:flex;align-items:center;gap:3px;}
+.dl-ck.ok{background:var(--tlx);color:var(--tl);}
+.dl-ck.no{background:var(--crd);color:var(--mut);text-decoration:line-through;opacity:.7;}
+.dl-note{font-size:11.5px;color:var(--ink);background:var(--txx);border-left:3px solid var(--tx);border-radius:0 9px 9px 0;padding:7px 10px;margin-top:8px;line-height:1.45;}
+
+/* ── Note ── */
+.note{background:var(--white);border:1px solid var(--bdr);border-radius:13px;padding:12px;margin-bottom:9px;}
+.note-dt{font-size:10.5px;color:var(--mut);margin-bottom:5px;}
+.note-body{font-size:13px;color:var(--ink);line-height:1.5;}
+
+/* ── Intolerance tag ── */
+.itag{background:var(--ckkx);color:var(--ckk);border:1px solid #EDC4AE;border-radius:50px;padding:5px 12px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;}
+
+/* ── Quick actions ── */
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:13px;}
+.qa{background:var(--white);border:1px solid var(--bdr);border-radius:14px;padding:13px 12px;cursor:pointer;display:flex;gap:10px;align-items:center;}
+.qa:active{border-color:var(--tl);background:var(--tlx);}
+.qa .qe{font-size:22px;}
+.qa .ql{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.25;}
+
+/* ── Buttons ── */
+.btn-full{width:100%;border:none;border-radius:13px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-full.pri{background:var(--tl);color:#fff;}
+.btn-full.sec{background:var(--white);color:var(--tl);border:1.5px solid var(--tl);}
+.btn-sm{border:none;border-radius:9px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;}
+.btn-sm.pri{background:var(--tl);color:#fff;}
+.btn-sm.sec{background:var(--white);color:var(--sft);border:1.5px solid var(--bdr);}
+
+/* ── Day selector (for plan tab) ── */
+.daysel{display:flex;gap:7px;padding:12px 0 4px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.daysel::-webkit-scrollbar{display:none;}
+.day{flex-shrink:0;text-align:center;background:var(--white);border:1px solid var(--bdr);border-radius:13px;padding:7px 11px;cursor:pointer;}
+.day.on{background:var(--tl);border-color:var(--tl);}
+.day.on .dn,.day.on .dd{color:#fff;}
+.dn{font-size:10px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;}
+.dd{font-size:16px;font-weight:700;color:var(--ink);font-family:'Playfair Display',serif;}
+
+/* ── Mini chart ── */
+.mini-chart{display:flex;align-items:flex-end;gap:5px;height:72px;}
+.mini-bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;}
+.mini-barf{width:100%;max-width:18px;background:linear-gradient(180deg,var(--tl2),var(--tl));border-radius:4px 4px 0 0;}
+.mini-barl{font-size:9px;color:var(--mut);}
+
+/* ── Toast ── */
+.toast{position:absolute;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;padding:11px 18px;border-radius:50px;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:all .3s;z-index:30;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── FAB ── */
+.fab{position:absolute;bottom:80px;right:16px;width:48px;height:48px;border-radius:50%;background:var(--tl);color:#fff;border:none;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(74,139,59,.4);cursor:pointer;z-index:10;}
+
+/* ── Search bar ── */
+.srch-bar{padding:10px 16px 4px;flex-shrink:0;}
+.srch-inner{position:relative;}
+.srch-ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--mut);pointer-events:none;}
+.srch-inp{width:100%;border:1.5px solid var(--bdr);border-radius:50px;padding:9px 14px 9px 36px;font-size:13px;color:var(--ink);background:var(--white);outline:none;}
+.srch-inp:focus{border-color:var(--tl);}
+
+/* ── Conv header ── */
+.conv-hdr{background:var(--tl);padding:12px 16px 14px;color:#fff;flex-shrink:0;display:flex;align-items:center;gap:11px;}
+.conv-av{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:15px;color:#fff;flex-shrink:0;}
+.conv-back{background:none;border:none;color:rgba(255,255,255,.85);font-size:22px;cursor:pointer;padding:0;line-height:1;flex-shrink:0;}
+.conv-nm{font-size:14px;font-weight:700;}
+.conv-st{font-size:11px;opacity:.8;margin-top:2px;}
+
+@media(max-width:500px){
+  body{padding:0;background:var(--pbg);}
+  .desktop-bar{display:none;}
+  .phone-wrap{max-width:100%;}
+  .phone{width:100vw;height:100vh;height:-webkit-fill-available;height:100dvh;border-radius:0;box-shadow:none;}
+  .notch{display:none;}
+  .sbar{padding-top:max(14px,env(safe-area-inset-top));padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));}
+  .bn{padding-bottom:max(12px,env(safe-area-inset-bottom));}
+  .toast{bottom:calc(80px + env(safe-area-inset-bottom));}
+  .fab{bottom:calc(80px + env(safe-area-inset-bottom));}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ DESKTOP BAR ═══════ -->
+<div class="desktop-bar">
+  <div>
+    <div class="d-logo">PIA <span>Nutrición</span></div>
+    <div class="d-tag">PANEL PROFESIONAL</div>
+  </div>
+  <div class="d-right">
+    <div class="d-user">
+      <div class="d-av">R</div>
+      <span class="d-user-n">Rebeca Sanz · Nutricionista</span>
+    </div>
+    <div class="d-notif" onclick="goScreen('home');toast('2 alertas pendientes')">🔔 Alertas<div class="d-notif-dot"></div></div>
+    <button class="d-btn" onclick="goScreen('nuevo')">+ Nuevo paciente</button>
+  </div>
+</div>
+
+<!-- ═══════ PHONE ═══════ -->
+<div class="phone-wrap">
+<div class="phone">
+
+  <div class="sbar"><span id="clock">9:41</span><div class="notch"></div><span>●●● Wi-Fi 100%</span></div>
+
+  <div class="screens">
+
+    <!-- ═══ HOME / DASHBOARD ═══ -->
+    <div class="sc on" id="s-home">
+      <div class="hdr">
+        <div class="hd-top">
+          <div>
+            <div class="hl">LUNES · BUENAS TARDES</div>
+            <div class="ht">Hola, Rebeca</div>
+            <div class="hs">5 pacientes activas · 2 alertas</div>
+          </div>
+          <div class="hi" onclick="toast('2 alertas: Pablo (adherencia) · Sofía (sin plan)')">
+            🔔<div class="hi-dot"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pad">
+        <!-- Stats 2×2 -->
+        <div class="stats2">
+          <div class="stat-card"><div class="stat-ic">👥</div><div class="stat-v">5</div><div class="stat-l">Pacientes</div><div class="stat-tr up">↑ 1 esta semana</div></div>
+          <div class="stat-card"><div class="stat-ic">📊</div><div class="stat-v">78%</div><div class="stat-l">Adherencia</div><div class="stat-tr up">↑ 4% vs. anterior</div></div>
+          <div class="stat-card"><div class="stat-ic">💬</div><div class="stat-v">3</div><div class="stat-l">Sin leer</div><div class="stat-tr">Carla, Marta, Pablo</div></div>
+          <div class="stat-card"><div class="stat-ic">📅</div><div class="stat-v">2</div><div class="stat-l">Revisiones</div><div class="stat-tr">Jue · Vie</div></div>
+        </div>
+
+        <!-- Alertas -->
+        <div class="slbl"><span>Alertas</span></div>
+        <div class="alert-b warn" onclick="goPatient('pablo')"><span class="ae">⚠️</span><div><div class="at">Pablo · 55% adherencia</div><div class="as">3 días sin actividad · última conexión: viernes</div></div><span class="alert-ar">›</span></div>
+        <div class="alert-b info" onclick="goPatient('sofia')"><span class="ae">🆕</span><div><div class="at" style="color:var(--ex);">Sofía · Sin plan asignado</div><div class="as" style="color:#2A5A7E;">Paciente nueva. Pendiente asignar dieta y objetivos.</div></div><span class="alert-ar" style="color:var(--ex);">›</span></div>
+
+        <!-- Pacientes recientes -->
+        <div class="slbl"><span>Pacientes</span><button class="more" onclick="goScreen('pacientes')">Ver todas</button></div>
+        <div id="home-pats"></div>
+
+        <!-- Accesos rápidos -->
+        <div class="slbl"><span>Accesos rápidos</span></div>
+        <div class="quick">
+          <div class="qa" onclick="goScreen('nuevo')"><span class="qe">➕</span><span class="ql">Nuevo paciente</span></div>
+          <div class="qa" onclick="goScreen('biblioteca');setBibSub('recetario')"><span class="qe">📚</span><span class="ql">Mi recetario</span></div>
+          <div class="qa" onclick="goScreen('chat')"><span class="qe">💬</span><span class="ql">Chat pendiente</span></div>
+          <div class="qa" onclick="toast('Próximamente: informes')"><span class="qe">📈</span><span class="ql">Informes</span></div>
+        </div>
+
+        <!-- Actividad de hoy -->
+        <div class="slbl"><span>Actividad de hoy</span></div>
+        <div class="crd">
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;"><span>🥗 Carla · comida registrada</span><span style="background:var(--tlx);color:var(--tl);border-radius:50px;padding:3px 9px;font-size:10px;font-weight:700;">✓</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;"><span>💊 Ana · toma de magnesio</span><span style="background:var(--tlx);color:var(--tl);border-radius:50px;padding:3px 9px;font-size:10px;font-weight:700;">✓</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;"><span>🏃 Marta · rutina pendiente</span><span style="background:#FEF3C7;color:#B7791F;border-radius:50px;padding:3px 9px;font-size:10px;font-weight:700;">→</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;"><span>📋 Pablo · sin actividad</span><span style="background:var(--ckkx);color:var(--ckk);border-radius:50px;padding:3px 9px;font-size:10px;font-weight:700;">!</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PACIENTES ═══ -->
+    <div class="sc" id="s-pacientes">
+      <div class="hdr compact">
+        <div class="hd-top">
+          <div><div class="hl">CLÍNICA VITAL</div><div class="ht">Pacientes</div></div>
+          <div class="hi" onclick="goScreen('nuevo')">➕</div>
+        </div>
+      </div>
+      <div class="srch-bar">
+        <div class="srch-inner"><span class="srch-ic">🔍</span><input class="srch-inp" placeholder="Buscar paciente…"></div>
+      </div>
+      <div style="padding-top:8px;">
+        <div class="seg" style="margin-bottom:0;">
+          <div class="seg-b on" id="pseg-todas" onclick="setPacSub('todas')">Todas (5)</div>
+          <div class="seg-b" id="pseg-alertas" onclick="setPacSub('alertas')">⚠️ Alertas (2)</div>
+        </div>
+      </div>
+      <div class="pad" style="padding-top:12px;position:relative;">
+        <div id="pac-list"></div>
+        <button class="fab" onclick="goScreen('nuevo')">+</button>
+      </div>
+    </div>
+
+    <!-- ═══ FICHA DE PACIENTE ═══ -->
+    <div class="sc" id="s-ficha">
+      <div class="hdr compact">
+        <div class="hd-top">
+          <div>
+            <button onclick="goScreen('pacientes')" style="background:none;border:none;color:rgba(255,255,255,.8);font-size:13px;cursor:pointer;padding:0;margin-bottom:6px;display:flex;align-items:center;gap:4px;">‹ Pacientes</button>
+            <div class="ht" id="ficha-nm" style="font-size:1.25rem;">Carla Martín</div>
+            <div class="hs" id="ficha-meta">Semana 8 · Perder peso</div>
+          </div>
+          <div class="hi" onclick="goConv(currentPat)" style="flex-shrink:0;">💬</div>
+        </div>
+      </div>
+      <div style="padding-top:12px;">
+        <div class="seg">
+          <div class="seg-b on" id="fseg-perfil" onclick="setFichaSub('perfil')">Perfil</div>
+          <div class="seg-b" id="fseg-plan" onclick="setFichaSub('plan')">Plan</div>
+          <div class="seg-b" id="fseg-prog" onclick="setFichaSub('prog')">Progreso</div>
+          <div class="seg-b" id="fseg-notas" onclick="setFichaSub('notas')">Notas</div>
+        </div>
+      </div>
+
+      <!-- PERFIL -->
+      <div class="subview on" id="fsub-perfil">
+        <div class="pad">
+          <div class="ficha-card">
+            <div class="ficha-row">
+              <div class="ficha-av" id="fav">C</div>
+              <div><div class="ficha-nm" id="fnm2">Carla Martín</div><div class="ficha-meta">Paciente desde abril 2026</div></div>
+            </div>
+            <div class="ficha-stats">
+              <div class="fs"><div class="fs-v" id="fadh">90%</div><div class="fs-l">Adherencia</div></div>
+              <div class="fs"><div class="fs-v" id="fpeso">68,8 kg</div><div class="fs-l">Peso</div></div>
+              <div class="fs"><div class="fs-v" id="fwks">8w</div><div class="fs-l">Semanas</div></div>
+            </div>
+            <div class="ftags" id="ftags">
+              <span class="ftag">🚫 Sin lactosa</span>
+              <span class="ftag">🚫 Sin gluten</span>
+              <span class="ftag">🚫 Frutos secos</span>
+            </div>
+          </div>
+
+          <div class="slbl"><span>Datos personales</span></div>
+          <div class="crd" style="padding:4px 13px;">
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bdr);"><span style="font-size:13px;color:var(--sft);">Email</span><span style="font-size:13px;font-weight:500;" id="fmail">carla@email.com</span></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bdr);"><span style="font-size:13px;color:var(--sft);">Objetivo</span><span style="font-size:13px;font-weight:500;" id="fgoal">Perder peso · −6 kg</span></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bdr);"><span style="font-size:13px;color:var(--sft);">Kcal diarias</span><span style="font-size:13px;font-weight:500;" id="fkcal">1.650 kcal</span></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;"><span style="font-size:13px;color:var(--sft);">Actividad</span><span style="font-size:13px;font-weight:500;">Ligero</span></div>
+          </div>
+
+          <div class="slbl" style="margin-top:4px;"><span>Intolerancias</span><button class="more" onclick="toast('Añadir intolerancia')">+ Añadir</button></div>
+          <div id="intol-list" style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px;">
+            <span class="itag">Lactosa ✕</span>
+            <span class="itag">Gluten ✕</span>
+            <span class="itag">Frutos secos ✕</span>
+          </div>
+
+          <button class="btn-full sec" style="margin-bottom:8px;" onclick="toast('Abriendo editor de ficha')">✎ Editar ficha</button>
+          <button class="btn-full pri" onclick="goConv(currentPat)">💬 Enviar mensaje</button>
+        </div>
+      </div>
+
+      <!-- PLAN -->
+      <div class="subview" id="fsub-plan">
+        <div style="padding:0 16px;"><div class="daysel">
+          <div class="day"><div class="dn">Lun</div><div class="dd">23</div></div>
+          <div class="day on"><div class="dn">Mar</div><div class="dd">24</div></div>
+          <div class="day"><div class="dn">Mié</div><div class="dd">25</div></div>
+          <div class="day"><div class="dn">Jue</div><div class="dd">26</div></div>
+          <div class="day"><div class="dn">Vie</div><div class="dd">27</div></div>
+          <div class="day"><div class="dn">Sáb</div><div class="dd">28</div></div>
+          <div class="day"><div class="dn">Dom</div><div class="dd">29</div></div>
+        </div></div>
+
+        <div style="padding-top:8px;">
+          <div class="seg" style="margin-bottom:0;">
+            <div class="seg-b on" id="pseg-dieta" onclick="setPlanSub('dieta')">🥗 Dieta</div>
+            <div class="seg-b" id="pseg-ej" onclick="setPlanSub('ej')">🏃 Ejercicio</div>
+            <div class="seg-b" id="pseg-tx" onclick="setPlanSub('tx')">💊 Trat.</div>
+          </div>
+        </div>
+
+        <!-- Dieta -->
+        <div class="subview on" id="plsub-dieta">
+          <div class="pad" style="padding-top:10px;">
+            <div class="alert-b ok" style="margin-bottom:11px;"><span class="ae">🚫</span><div class="at">Filtrado: sin lactosa, sin gluten, sin frutos secos</div></div>
+            <div class="meal-slot filled" onclick="toast('Editar: Desayuno')"><span class="ms-time">08:00</span><div><div class="ms-name">Tostada sin gluten + aguacate + huevo poché</div><div class="ms-sub">340 kcal · 18g prot</div></div><span class="ms-ic">✎</span></div>
+            <div class="meal-slot filled" onclick="toast('Editar: Media mañana')"><span class="ms-time">11:30</span><div><div class="ms-name">Fruta + semillas (sin frutos secos)</div><div class="ms-sub">180 kcal · 5g prot</div></div><span class="ms-ic">✎</span></div>
+            <div class="meal-slot filled" onclick="toast('Editar: Comida')"><span class="ms-time">14:00</span><div><div class="ms-name">Bowl quinoa, pollo y aguacate</div><div class="ms-sub">520 kcal · 38g prot</div></div><span class="ms-ic">✎</span></div>
+            <div class="meal-slot filled" onclick="toast('Editar: Merienda')"><span class="ms-time">17:30</span><div><div class="ms-name">Yogur de coco con frutos rojos</div><div class="ms-sub">150 kcal · 6g prot</div></div><span class="ms-ic">✎</span></div>
+            <div class="meal-slot filled" onclick="toast('Editar: Cena')"><span class="ms-time">21:00</span><div><div class="ms-name">Salmón al horno con brócoli y boniato</div><div class="ms-sub">410 kcal · 32g prot</div></div><span class="ms-ic">✎</span></div>
+            <div class="meal-slot" onclick="toast('Añadir toma')"><span class="ms-time"></span><div class="ms-name" style="color:var(--mut);">+ Añadir toma</div><span class="ms-ic">+</span></div>
+            <div style="background:var(--tlx);border-radius:10px;padding:10px 12px;margin-top:4px;font-size:12px;color:var(--tl);font-weight:500;">Total: 1.600 kcal · 99g prot · 50g grasa</div>
+            <button class="btn-full sec" style="margin-top:10px;" onclick="goScreen('biblioteca');setBibSub('plantillas')">Cargar plantilla →</button>
+          </div>
+        </div>
+
+        <!-- Ejercicio -->
+        <div class="subview" id="plsub-ej">
+          <div class="pad" style="padding-top:10px;">
+            <div class="alert-b ok" style="margin-bottom:11px;"><span class="ae">🏃</span><div class="at">Solo actividad suave y segura. ALMA no propone ejercicio intenso.</div></div>
+            <div class="meal-slot filled" style="border-color:var(--exx);" onclick="toast('Editar ejercicio')"><span class="ms-time" style="color:var(--ex);">L · M · V</span><div><div class="ms-name">Rutina tren inferior · 25 min</div><div class="ms-sub">Sin material · en casa</div></div><span class="ms-ic">✎</span></div>
+            <div class="meal-slot filled" style="border-color:var(--exx);" onclick="toast('Editar ejercicio')"><span class="ms-time" style="color:var(--ex);">M · J</span><div><div class="ms-name">Caminata ligera · 30 min</div><div class="ms-sub">Objetivo 6.000 pasos</div></div><span class="ms-ic">✎</span></div>
+            <div class="meal-slot filled" style="border-color:var(--exx);" onclick="toast('Editar ejercicio')"><span class="ms-time" style="color:var(--ex);">Sáb</span><div><div class="ms-name">Movilidad y estiramientos · 20 min</div></div><span class="ms-ic">✎</span></div>
+            <div class="meal-slot" style="border-color:var(--exx);" onclick="toast('Añadir ejercicio')"><span class="ms-time"></span><div class="ms-name" style="color:var(--mut);">+ Añadir actividad</div><span class="ms-ic">+</span></div>
+          </div>
+        </div>
+
+        <!-- Tratamiento -->
+        <div class="subview" id="plsub-tx">
+          <div class="pad" style="padding-top:10px;">
+            <div class="meal-slot filled" style="border-color:var(--txx);" onclick="toast('Editar pauta')"><span class="ms-time" style="color:var(--tx);">07:45</span><div><div class="ms-name">Probiótico · 1 sobre</div><div class="ms-sub">En ayunas</div></div><span style="font-size:18px;">🦠</span></div>
+            <div class="meal-slot filled" style="border-color:var(--txx);" onclick="toast('Editar pauta')"><span class="ms-time" style="color:var(--tx);">08:30</span><div><div class="ms-name">Omega-3 · 1 cápsula</div><div class="ms-sub">Con el desayuno</div></div><span style="font-size:18px;">🐟</span></div>
+            <div class="meal-slot filled" style="border-color:var(--txx);" onclick="toast('Editar pauta')"><span class="ms-time" style="color:var(--tx);">14:00</span><div><div class="ms-name">Vitamina D3 · 1 cápsula</div><div class="ms-sub">Con la comida</div></div><span style="font-size:18px;">☀️</span></div>
+            <div class="meal-slot filled" style="border-color:var(--txx);" onclick="toast('Editar pauta')"><span class="ms-time" style="color:var(--tx);">22:00</span><div><div class="ms-name">Magnesio · 1 cápsula</div><div class="ms-sub">Antes de dormir</div></div><span style="font-size:18px;">🌙</span></div>
+            <div class="meal-slot" style="border-color:var(--txx);" onclick="toast('Añadir pauta')"><span class="ms-time"></span><div class="ms-name" style="color:var(--mut);">+ Añadir pauta</div><span class="ms-ic">+</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROGRESO -->
+      <div class="subview" id="fsub-prog">
+        <div class="pad">
+
+          <!-- Resumen rápido -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:13px;">
+            <div style="text-align:center;background:var(--tlx);border-radius:13px;padding:13px;"><div style="font-family:'Playfair Display',serif;font-weight:900;font-size:1.5rem;color:var(--tl);" id="pg-adh">90%</div><div style="font-size:10px;color:var(--mut);margin-top:2px;text-transform:uppercase;">Adherencia</div></div>
+            <div style="text-align:center;background:var(--exx);border-radius:13px;padding:13px;"><div style="font-family:'Playfair Display',serif;font-weight:900;font-size:1.5rem;color:var(--ex);" id="pg-streak">12</div><div style="font-size:10px;color:var(--mut);margin-top:2px;text-transform:uppercase;">Días seguidos 🔥</div></div>
+            <div style="text-align:center;background:var(--pbg);border:1px solid var(--bdr);border-radius:13px;padding:13px;"><div style="font-family:'Playfair Display',serif;font-weight:900;font-size:1.5rem;color:var(--ink);" id="pg-routines">18</div><div style="font-size:10px;color:var(--mut);margin-top:2px;text-transform:uppercase;">Rutinas hechas</div></div>
+            <div style="text-align:center;background:var(--tlx);border-radius:13px;padding:13px;"><div style="font-family:'Playfair Display',serif;font-weight:900;font-size:1.5rem;color:var(--tl);" id="pg-weight">−4,2 kg</div><div style="font-size:10px;color:var(--mut);margin-top:2px;text-transform:uppercase;">Peso perdido</div></div>
+          </div>
+
+          <!-- Gráfica de peso -->
+          <div class="slbl"><span>Peso · 8 semanas</span></div>
+          <div class="crd">
+            <div class="mini-chart">
+              <div class="mini-bar"><div class="mini-barf" style="height:100%"></div><div class="mini-barl">S1</div></div>
+              <div class="mini-bar"><div class="mini-barf" style="height:92%"></div><div class="mini-barl">S2</div></div>
+              <div class="mini-bar"><div class="mini-barf" style="height:88%"></div><div class="mini-barl">S3</div></div>
+              <div class="mini-bar"><div class="mini-barf" style="height:83%"></div><div class="mini-barl">S4</div></div>
+              <div class="mini-bar"><div class="mini-barf" style="height:80%"></div><div class="mini-barl">S5</div></div>
+              <div class="mini-bar"><div class="mini-barf" style="height:76%"></div><div class="mini-barl">S6</div></div>
+              <div class="mini-bar"><div class="mini-barf" style="height:72%"></div><div class="mini-barl">S7</div></div>
+              <div class="mini-bar"><div class="mini-barf" style="height:68%"></div><div class="mini-barl">S8</div></div>
+            </div>
+          </div>
+
+          <!-- Diario de adherencia — herramienta principal de seguimiento -->
+          <div class="slbl" style="margin-top:4px;">
+            <span>Diario de check-in</span>
+            <span style="font-size:10px;color:var(--mut);font-weight:500;text-transform:none;letter-spacing:0;">Lo que cumplió cada día</span>
+          </div>
+          <div id="daily-log-list"></div>
+
+        </div>
+      </div>
+
+      <!-- NOTAS -->
+      <div class="subview" id="fsub-notas">
+        <div class="pad">
+          <div class="slbl"><span>Nueva nota</span></div>
+          <textarea class="fi" placeholder="Observaciones clínicas sobre este paciente…" style="margin-bottom:8px;"></textarea>
+          <button class="btn-full pri" style="margin-bottom:14px;" onclick="toast('Nota guardada ✓')">Guardar nota</button>
+
+          <div class="slbl"><span>Historial</span></div>
+          <div id="notas-list"></div>
+
+          <div style="background:var(--txx);border-radius:13px;padding:13px;margin-top:4px;">
+            <div style="font-size:12px;font-weight:700;color:var(--tx);margin-bottom:5px;">📅 Próxima revisión · Jueves 3 julio</div>
+            <div style="font-size:13px;color:var(--ink);line-height:1.5;">Revisar evolución de peso. Preguntar por nivel de energía. Valorar ajustar kcal.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ BIBLIOTECA ═══ -->
+    <div class="sc" id="s-biblioteca">
+      <div class="hdr compact">
+        <div class="hd-top">
+          <div><div class="hl">FUENTE DE ALMA</div><div class="ht">Biblioteca</div><div class="hs">Recetario, consejos y plantillas</div></div>
+          <div class="hi" id="bib-add-btn" onclick="toast('Editor de receta')">➕</div>
+        </div>
+      </div>
+      <div style="padding-top:12px;">
+        <div class="seg">
+          <div class="seg-b on" id="bseg-rec" onclick="setBibSub('recetario')">Recetas</div>
+          <div class="seg-b" id="bseg-tips" onclick="setBibSub('consejos')">Consejos</div>
+          <div class="seg-b" id="bseg-tmpl" onclick="setBibSub('plantillas')">Plantillas</div>
+        </div>
+      </div>
+
+      <div class="subview on" id="bsub-recetario">
+        <div class="pad" style="padding-top:8px;" id="rec-list"></div>
+      </div>
+      <div class="subview" id="bsub-consejos">
+        <div class="pad" style="padding-top:8px;" id="tips-list"></div>
+      </div>
+      <div class="subview" id="bsub-plantillas">
+        <div class="pad" style="padding-top:8px;" id="tmpl-list"></div>
+      </div>
+    </div>
+
+    <!-- ═══ CHAT (lista) ═══ -->
+    <div class="sc" id="s-chat">
+      <div class="hdr compact">
+        <div class="hd-top">
+          <div><div class="hl">MENSAJES DIRECTOS</div><div class="ht">Chat</div><div class="hs">Tú — no ALMA — hablas aquí</div></div>
+        </div>
+      </div>
+      <div id="chat-list" style="flex:1;overflow-y:auto;"></div>
+    </div>
+
+    <!-- ═══ CONVERSACIÓN ═══ -->
+    <div class="sc" id="s-conv">
+      <div class="conv-hdr">
+        <button class="conv-back" onclick="goScreen('chat')">‹</button>
+        <div class="conv-av" id="conv-av">C</div>
+        <div><div class="conv-nm" id="conv-nm">Carla Martín</div><div class="conv-st" id="conv-st">Sem. 8 · Última conexión: hace 20 min</div></div>
+        <div style="margin-left:auto;"><button onclick="goPatient(currentConvId)" style="background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:9px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;">Ver ficha</button></div>
+      </div>
+      <div class="cmsg" id="conv-msgs"></div>
+      <div class="cinbar">
+        <input class="cinp" id="conv-inp" placeholder="Escribe un mensaje…">
+        <button class="csnd" onclick="sendMsg()">➤</button>
+      </div>
+    </div>
+
+    <!-- ═══ NUEVO PACIENTE ═══ -->
+    <div class="sc" id="s-nuevo">
+      <div class="hdr compact">
+        <div class="hd-top">
+          <div>
+            <button onclick="goScreen('pacientes')" style="background:none;border:none;color:rgba(255,255,255,.8);font-size:13px;cursor:pointer;padding:0;margin-bottom:6px;display:flex;align-items:center;gap:4px;">‹ Pacientes</button>
+            <div class="ht" style="font-size:1.25rem;">Nueva paciente</div>
+          </div>
+        </div>
+      </div>
+      <div class="pad">
+        <div class="fg"><label class="fl">Nombre completo</label><input class="fi" placeholder="Nombre Apellido"></div>
+        <div class="fg"><label class="fl">Email</label><input class="fi" type="email" placeholder="email@ejemplo.com"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="fg"><label class="fl">Fecha nac.</label><input class="fi" type="date"></div>
+          <div class="fg"><label class="fl">Teléfono</label><input class="fi" placeholder="+34 600…"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="fg"><label class="fl">Objetivo</label>
+            <select class="fi"><option>Perder peso</option><option>Ganar masa</option><option>Mantenimiento</option><option>Control glucemia</option></select>
+          </div>
+          <div class="fg"><label class="fl">Kcal/día</label><input class="fi" placeholder="1.500"></div>
+        </div>
+        <div class="fg"><label class="fl">Intolerancias / alergias</label><input class="fi" placeholder="Lactosa, gluten, frutos secos…"></div>
+        <div class="fg"><label class="fl">Notas iniciales</label><textarea class="fi" placeholder="Motivo de consulta, antecedentes…"></textarea></div>
+        <button class="btn-full pri" style="margin-bottom:8px;" onclick="createPat()">Crear y enviar invitación →</button>
+        <button class="btn-full sec" onclick="goScreen('pacientes')">Cancelar</button>
+      </div>
+    </div>
+
+  </div><!-- /screens -->
+
+  <div class="toast" id="toast"></div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bn">
+    <button class="nb on" data-sc="home" onclick="goScreen('home')"><span class="ni">🏠</span><span>Inicio</span><span class="nd"></span></button>
+    <button class="nb" data-sc="pacientes" onclick="goScreen('pacientes')"><span class="ni">👥</span><span>Pacientes</span><span class="nd"></span></button>
+    <button class="nb" data-sc="ficha" onclick="goPatient(currentPat)"><span class="ni">📋</span><span>Ficha</span><span class="nd"></span></button>
+    <button class="nb" data-sc="biblioteca" onclick="goScreen('biblioteca')"><span class="ni">📚</span><span>Biblioteca</span><span class="nd"></span></button>
+    <button class="nb" data-sc="chat" onclick="goScreen('chat')"><span class="ni">💬</span><span>Chat</span><span class="nd"></span></button>
+  </nav>
+
+</div><!-- /phone -->
+</div><!-- /phone-wrap -->
+
+<script>
+const PATS=[
+  {id:'carla',init:'C',name:'Carla Martín',weeks:8,goal:'Perder peso',adh:90,last:'Hoy · 14:23',status:'hi',intol:['Sin lactosa','Sin gluten','Frutos secos'],weight:'68,8 kg',kcal:'1.650 kcal',email:'carla@email.com'},
+  {id:'ana',  init:'A',name:'Ana García',  weeks:12,goal:'Perder peso',adh:85,last:'Hoy · 11:05',status:'hi',intol:['Sin lactosa'],weight:'71,2 kg',kcal:'1.700 kcal',email:'ana@email.com'},
+  {id:'marta',init:'M',name:'Marta López', weeks:3, goal:'Mantenimiento',adh:72,last:'Ayer · 19:40',status:'md',intol:['Sin gluten'],weight:'65,0 kg',kcal:'2.000 kcal',email:'marta@email.com'},
+  {id:'pablo',init:'P',name:'Pablo Fernández',weeks:5,goal:'Ganar masa',adh:55,last:'Hace 3 días',status:'lo',intol:[],weight:'82,4 kg',kcal:'2.500 kcal',email:'pablo@email.com'},
+  {id:'sofia',init:'S',name:'Sofía Ruiz',  weeks:1, goal:'Perder peso',adh:0, last:'Ayer · 09:12',status:'nw',intol:['Sin lactosa'],weight:'74,5 kg',kcal:'—',email:'sofia@email.com'}
+];
+const MSGS={
+  carla:[
+    {me:false,t:'Hola Carla, ¿cómo llevas el plan esta semana? Veo que vas muy bien 💪'},
+    {me:true, t:'Muy bien Rebeca, ¡genial! He cocinado la tortilla de espinacas dos veces 😊'},
+    {me:false,t:'Perfecto. Tu adherencia está al 90%, sigue así. La próxima semana subiremos kcal del desayuno.'},
+    {me:true, t:'¿Puedo cambiar el yogur de coco de la merienda?'},
+    {me:false,t:'Claro, el yogur de soja sin azúcar también va bien. Siempre sin lactosa y sin gluten 👍'}
+  ],
+  ana:[
+    {me:false,t:'Hola Ana, ¡ya llevamos 12 semanas! Estás muy cerca del objetivo 🎉'},
+    {me:true, t:'Lo sé. Esta semana me ha costado un poco con las cenas por el trabajo.'},
+    {me:false,t:'Para esos días la tortilla de espinacas se hace en 10 minutos. La tienes en Cocina → Recetas 🍳'}
+  ],
+  pablo:[
+    {me:false,t:'Pablo, llevo varios días sin verte activo. ¿Todo bien?'},
+    {me:true, t:'Sí, perdona. Han sido días muy liados en el trabajo.'},
+    {me:false,t:'Te entiendo. Intenta al menos registrar las comidas principales para que yo pueda ver cómo vas 🙂'}
+  ]
+};
+const RECIPES=[
+  {n:'Arroz basmati con pollo crujiente y espinacas',d:'Proteína magra y carbohidratos de calidad.',min:30,dif:'Fácil',kcal:620,p:52,c:65,g:12,tags:['SIN LACTOSA','SIN GLUTEN']},
+  {n:'Salmón con arroz y gambas al ajillo',d:'Rico en omega-3 para la recuperación.',min:20,dif:'Fácil',kcal:580,p:55,c:55,g:14,tags:['SIN LACTOSA','SIN GLUTEN','OMEGA-3']},
+  {n:'Tortilla de espinacas con pavo',d:'Cena ligera y proteica, lista en 10 minutos.',min:10,dif:'Muy fácil',kcal:340,p:34,c:8,g:18,tags:['SIN LACTOSA','SIN GLUTEN','ALT.PROT']}
+];
+const TIPS=[
+  {ic:'💧',bg:'var(--exx)',n:'Hidratación antes de comer',body:'Un vaso de agua antes de cada comida principal mejora la saciedad y la digestión.',tags:['general','saciedad']},
+  {ic:'🌅',bg:'var(--tlx)',n:'Proteína en el desayuno',body:'Incluir proteína por la mañana estabiliza el azúcar y reduce el picoteo a media mañana.',tags:['desayuno','proteína']},
+  {ic:'😴',bg:'var(--txx)',n:'Dormir para bajar cortisol',body:'Al menos 7h de sueño diarias. El cortisol elevado dificulta la pérdida de grasa.',tags:['sueño','cortisol']},
+  {ic:'🥗',bg:'var(--tlx)',n:'El plato equilibrado',body:'½ verdura · ¼ proteína · ¼ carbohidrato de calidad. Simple y efectivo.',tags:['general']}
+];
+const TMPLS=[
+  {n:'Déficit moderado · Sin lactosa/gluten',d:'Plan 1.400–1.600 kcal para pérdida de peso. 5 comidas diarias.',kcal:'1.500',meals:5,weeks:8},
+  {n:'Mantenimiento activo',d:'Plan 2.000–2.200 kcal para actividad moderada. Equilibrado en macros.',kcal:'2.100',meals:5,weeks:12},
+  {n:'Ganancia muscular limpia',d:'Superávit 2.400–2.600 kcal. Alta proteína (2g/kg peso corporal).',kcal:'2.500',meals:6,weeks:16}
+];
+const PROG=[
+  {date:'29 jun',pct:92,mood:'😀'},{date:'28 jun',pct:75,mood:'🙂'},{date:'27 jun',pct:100,mood:'😀'},
+  {date:'26 jun',pct:88,mood:'🙂'},{date:'25 jun',pct:63,mood:'😐'},{date:'24 jun',pct:100,mood:'😀'},
+  {date:'23 jun',pct:88,mood:'🙂'},{date:'22 jun',pct:75,mood:'🙂'},{date:'21 jun',pct:100,mood:'😀'},
+  {date:'20 jun',pct:50,mood:'😐'}
+];
+const NOTAS=[
+  {date:'22 jun 2026',body:'Semana 8: excelente adherencia. Ha perdido 0,6 kg. Muy motivada. Propone cambiar merienda.'},
+  {date:'15 jun 2026',body:'Semana 7: algo de fatiga a media tarde. Subir kcal merienda 150→200. Añadir semillas.'},
+  {date:'8 jun 2026',body:'Semana 6: peso estabilizado pero adherencia alta. Normal. Mantener el plan.'}
+];
+
+/* Diario de check-in por paciente (daily_logs) */
+const DAILY_LOGS={
+  carla:[
+    {date:'Hoy · 29 jun',pct:92,mood:4,t:{comidas:true,ejercicio:true,tratamiento:true,agua:false},note:''},
+    {date:'Ayer · 28 jun',pct:75,mood:3,t:{comidas:true,ejercicio:false,tratamiento:true,agua:true},note:'He tenido mucho trabajo, ¿puedo cambiar el horario del ejercicio al mediodía?'},
+    {date:'27 jun',pct:100,mood:4,t:{comidas:true,ejercicio:true,tratamiento:true,agua:true},note:''},
+    {date:'26 jun',pct:88,mood:3,t:{comidas:true,ejercicio:true,tratamiento:true,agua:false},note:''},
+    {date:'25 jun',pct:63,mood:2,t:{comidas:true,ejercicio:false,tratamiento:false,agua:true},note:'Día muy complicado en el trabajo. No pude hacer ejercicio ni tomar las pastillas de la tarde.'},
+    {date:'24 jun',pct:100,mood:4,t:{comidas:true,ejercicio:true,tratamiento:true,agua:true},note:''},
+    {date:'23 jun',pct:88,mood:3,t:{comidas:true,ejercicio:true,tratamiento:true,agua:false},note:''}
+  ],
+  ana:[
+    {date:'Hoy · 29 jun',pct:88,mood:3,t:{comidas:true,ejercicio:true,tratamiento:true,agua:false},note:''},
+    {date:'Ayer · 28 jun',pct:75,mood:3,t:{comidas:true,ejercicio:false,tratamiento:true,agua:true},note:'Llegué tarde del trabajo y no cené lo del plan. ¿Qué hago cuando pasa eso?'},
+    {date:'27 jun',pct:100,mood:4,t:{comidas:true,ejercicio:true,tratamiento:true,agua:true},note:''}
+  ],
+  pablo:[
+    {date:'25 jun',pct:50,mood:2,t:{comidas:true,ejercicio:false,tratamiento:false,agua:false},note:'Ha sido una semana muy mala. Lo intento la semana que viene.'},
+    {date:'24 jun',pct:63,mood:2,t:{comidas:true,ejercicio:false,tratamiento:true,agua:false},note:''},
+    {date:'23 jun',pct:75,mood:3,t:{comidas:true,ejercicio:true,tratamiento:true,agua:false},note:''}
+  ],
+  sofia:[],
+  marta:[
+    {date:'Ayer · 28 jun',pct:88,mood:3,t:{comidas:true,ejercicio:true,tratamiento:true,agua:false},note:''},
+    {date:'27 jun',pct:75,mood:3,t:{comidas:true,ejercicio:false,tratamiento:true,agua:true},note:''}
+  ]
+};
+
+let currentPat='carla';
+let currentConvId='carla';
+let pacSubFilter='todas';
+
+/* ── Navigation ── */
+function goScreen(id){
+  document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));
+  const s=document.getElementById('s-'+id);if(s){s.classList.add('on');s.scrollTop=0;}
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  let nav=id;
+  if(id==='ficha'||id==='nuevo')nav='ficha';
+  if(id==='conv')nav='chat';
+  const nb=document.querySelector(`.nb[data-sc="${nav}"]`);if(nb)nb.classList.add('on');
+}
+function goPatient(id){
+  currentPat=id;
+  const p=PATS.find(x=>x.id===id);
+  if(!p)return;
+  document.getElementById('ficha-nm').textContent=p.name;
+  document.getElementById('ficha-meta').textContent=`Semana ${p.weeks} · ${p.goal}`;
+  document.getElementById('fav').textContent=p.init;
+  document.getElementById('fnm2').textContent=p.name;
+  document.getElementById('fadh').textContent=p.status==='nw'?'—':p.adh+'%';
+  document.getElementById('fpeso').textContent=p.weight;
+  document.getElementById('fwks').textContent=p.weeks+'w';
+  document.getElementById('fmail').textContent=p.email;
+  document.getElementById('fgoal').textContent=p.goal+(p.id==='carla'?' · −6 kg':'');
+  document.getElementById('fkcal').textContent=p.kcal;
+  document.getElementById('ftags').innerHTML=p.intol.map(i=>`<span class="ftag">🚫 ${i}</span>`).join('')||'<span class="ftag">Sin restricciones</span>';
+  document.getElementById('intol-list').innerHTML=p.intol.map(i=>`<span class="itag">${i} <span style="opacity:.5;cursor:pointer;" onclick="toast('Intolerancia eliminada')">✕</span></span>`).join('')||(p.intol.length===0?'<span style="font-size:13px;color:var(--mut);">Sin restricciones registradas</span>':'');
+  renderDailyLogs(id);
+  renderNotas();
+  setFichaSub('perfil');
+  goScreen('ficha');
+}
+function goConv(id){
+  currentConvId=id;
+  const p=PATS.find(x=>x.id===id);
+  if(!p)return;
+  document.getElementById('conv-av').textContent=p.init;
+  document.getElementById('conv-nm').textContent=p.name;
+  document.getElementById('conv-st').textContent=`Sem. ${p.weeks} · ${p.id==='pablo'?'Última conexión: hace 3 días':'Última conexión: hace 20 min'}`;
+  document.getElementById('conv-inp').placeholder=`Escribe a ${p.name.split(' ')[0]}…`;
+  renderConvMsgs(id);
+  goScreen('conv');
+}
+
+/* ── Render functions ── */
+function renderHomePats(){
+  const b=document.getElementById('home-pats');if(!b)return;
+  b.innerHTML=PATS.slice(0,4).map(p=>`<div class="pat-item" onclick="goPatient('${p.id}')"><div class="pat-av ${p.status}">${p.init}</div><div style="flex:1;min-width:0;"><div class="pat-nm">${p.name}</div><div class="pat-meta">Sem. ${p.weeks} · ${p.last}</div></div><div class="adh-pill ${p.status}">${p.status==='nw'?'Nueva':p.adh+'%'}</div></div>`).join('');
+}
+function renderPacList(){
+  const b=document.getElementById('pac-list');if(!b)return;
+  const pats=pacSubFilter==='alertas'?PATS.filter(p=>p.status==='lo'||p.status==='nw'):PATS;
+  b.innerHTML=pats.map(p=>`<div class="pat-item" onclick="goPatient('${p.id}')"><div class="pat-av ${p.status}">${p.init}</div><div style="flex:1;min-width:0;"><div class="pat-nm">${p.name}</div><div class="pat-meta">Sem. ${p.weeks} · ${p.goal} · ${p.last}</div></div><div class="adh-pill ${p.status}">${p.status==='nw'?'Nueva':p.adh+'%'}</div></div>`).join('');
+}
+function setPacSub(s){
+  pacSubFilter=s;
+  ['todas','alertas'].forEach(x=>{document.getElementById('pseg-'+x).classList.toggle('on',x===s);});
+  renderPacList();
+}
+function renderRecipes(){
+  const b=document.getElementById('rec-list');if(!b)return;
+  b.innerHTML=RECIPES.map(r=>{const tot=r.p+r.c+r.g;return `<div class="rcard"><div class="rc-nm">${r.n}</div><div class="rc-desc">${r.d}</div><div class="rc-meta"><span class="rm">⏱ ${r.min} min</span><span class="rm">📊 ${r.dif}</span><span class="rm">🔥 ${r.kcal} kcal</span></div><div class="macrobar"><div class="mp" style="width:${r.p/tot*100}%"></div><div class="mc" style="width:${r.c/tot*100}%"></div><div class="mg" style="width:${r.g/tot*100}%"></div></div><div class="rtags">${r.tags.map(t=>`<span class="tg ok">${t}</span>`).join('')}</div><button style="width:100%;margin-top:10px;border:none;border-radius:9px;padding:8px;font-size:12px;font-weight:700;background:var(--tlx);color:var(--tld);cursor:pointer;" onclick="toast('Receta asignada a paciente ✓')">Asignar a paciente</button></div>`;}).join('');
+}
+function renderTips(){
+  const b=document.getElementById('tips-list');if(!b)return;
+  b.innerHTML=TIPS.map(t=>`<div class="tip-card"><div class="tip-ic" style="background:${t.bg};">${t.ic}</div><div style="flex:1;"><div class="tip-nm">${t.n}</div><div class="tip-body">${t.body}</div><div class="tip-tags">${t.tags.map(x=>`<span style="background:var(--crd);color:var(--sft);border-radius:50px;padding:2px 8px;font-size:10px;font-weight:600;">${x}</span>`).join('')}<button class="tip-assign" onclick="toast('Consejo asignado ✓')">Asignar</button></div></div></div>`).join('');
+}
+function renderTmpls(){
+  const b=document.getElementById('tmpl-list');if(!b)return;
+  b.innerHTML=TMPLS.map(t=>`<div class="tmpl-card"><div class="tmpl-nm">${t.n}</div><div class="tmpl-desc">${t.d}</div><div class="tmpl-stats"><span class="rm">🔥 ${t.kcal} kcal</span><span class="rm">🍽 ${t.meals} comidas</span><span class="rm">📅 ${t.weeks}w</span></div><button style="width:100%;margin-top:10px;border:none;border-radius:9px;padding:8px;font-size:12px;font-weight:700;background:var(--tl);color:#fff;cursor:pointer;" onclick="toast('Plantilla aplicada ✓')">Aplicar a paciente</button></div>`).join('');
+}
+function renderChatList(){
+  const b=document.getElementById('chat-list');if(!b)return;
+  const ps=PATS.filter(p=>MSGS[p.id]);
+  b.innerHTML=ps.map(p=>{
+    const ms=MSGS[p.id]||[];const last=ms[ms.length-1]||{t:''};
+    const dotC=p.status==='lo'?'#FF6B6B':'#3DDB6E';
+    return `<div class="chat-item" onclick="goConv('${p.id}')">
+      <div class="c-av ${p.status}">${p.init}<div class="c-dot" style="background:${dotC};"></div></div>
+      <div style="flex:1;min-width:0;">
+        <div class="c-nm">${p.name}</div>
+        <div class="c-prev">${last.me?'Tú: ':''}${last.t}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;">
+        <div class="c-time">hoy</div>
+        ${p.id==='pablo'?`<div class="c-unread">1</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+function renderConvMsgs(id){
+  const b=document.getElementById('conv-msgs');if(!b)return;
+  b.innerHTML=(MSGS[id]||[]).map(m=>`<div class="mrow ${m.me?'':'self'}"><div class="msg ${m.me?'am':'me'}">${m.t}</div></div>`).join('');
+  b.scrollTop=b.scrollHeight;
+}
+function sendMsg(){
+  const inp=document.getElementById('conv-inp');const v=(inp.value||'').trim();if(!v)return;
+  if(!MSGS[currentConvId])MSGS[currentConvId]=[];
+  MSGS[currentConvId].push({me:false,t:v});
+  inp.value='';
+  renderConvMsgs(currentConvId);
+  renderChatList();
+}
+function renderProgLog(){
+  /* kept for backward compat — not used in UI anymore */
+}
+function renderDailyLogs(patId){
+  const b=document.getElementById('daily-log-list');if(!b)return;
+  const logs=(DAILY_LOGS[patId]||[]);
+  if(!logs.length){
+    b.innerHTML=`<div style="text-align:center;padding:20px;font-size:13px;color:var(--mut);">Sin registros de check-in todavía.</div>`;
+    return;
+  }
+  const MOODS=['','😟','😐','🙂','😀'];
+  b.innerHTML=logs.map(l=>{
+    const c=l.pct>=80?'var(--tl)':l.pct>=60?'var(--gd)':'var(--ckk)';
+    const isAlert=l.pct<70;
+    const checks=[
+      {k:'comidas',ic:'🥗',lbl:'Comidas'},
+      {k:'ejercicio',ic:'🏃',lbl:'Ejercicio'},
+      {k:'tratamiento',ic:'💊',lbl:'Tratamiento'},
+      {k:'agua',ic:'💧',lbl:'Agua'}
+    ];
+    return `<div class="dl-card ${isAlert?'alert':''}">
+      <div class="dl-hdr">
+        <div class="dl-date">${l.date}</div>
+        <div class="dl-pct" style="color:${c};">${l.pct}%</div>
+        <div style="flex:1;margin:0 8px;height:4px;background:var(--crd);border-radius:50px;overflow:hidden;">
+          <div style="height:100%;width:${l.pct}%;background:${c};border-radius:50px;"></div>
+        </div>
+        <div class="dl-mood">${MOODS[l.mood]||'—'}</div>
+      </div>
+      <div class="dl-checks">
+        ${checks.map(ck=>`<span class="dl-ck ${l.t[ck.k]?'ok':'no'}">${ck.ic} ${ck.lbl}</span>`).join('')}
+      </div>
+      ${l.note?`<div class="dl-note">💬 ${l.note}</div>`:''}
+    </div>`;
+  }).join('');
+}
+function renderNotas(){
+  const b=document.getElementById('notas-list');if(!b)return;
+  b.innerHTML=NOTAS.map(n=>`<div class="note"><div class="note-dt">${n.date}</div><div class="note-body">${n.body}</div></div>`).join('');
+}
+
+/* ── Sub-tab switches ── */
+function setFichaSub(t){
+  ['perfil','plan','prog','notas'].forEach(x=>{document.getElementById('fsub-'+x).classList.toggle('on',x===t);});
+  ['perfil','plan','prog','notas'].forEach(x=>{document.getElementById('fseg-'+x).classList.toggle('on',x===t);});
+  if(t==='prog')renderDailyLogs(currentPat);
+  if(t==='notas')renderNotas();
+}
+function setPlanSub(t){
+  ['dieta','ej','tx'].forEach(x=>{document.getElementById('plsub-'+x).classList.toggle('on',x===t);});
+  ['dieta','ej','tx'].forEach(x=>{document.getElementById('pseg-'+x).classList.toggle('on',x===t);});
+}
+function setBibSub(t){
+  const map={recetario:'rec',consejos:'tips',plantillas:'tmpl'};
+  ['recetario','consejos','plantillas'].forEach(x=>{document.getElementById('bsub-'+x).classList.toggle('on',x===t);});
+  ['rec','tips','tmpl'].forEach(x=>{document.getElementById('bseg-'+x).classList.toggle('on',Object.values(map).indexOf(x)===['recetario','consejos','plantillas'].indexOf(t));});
+  const addLabels={recetario:'+ Nueva receta',consejos:'+ Nuevo consejo',plantillas:'+ Nueva plantilla'};
+  document.getElementById('bib-add-btn').textContent=['+ Nueva receta','+ Nuevo consejo','+ Nueva plantilla'][['recetario','consejos','plantillas'].indexOf(t)]||'➕';
+  if(t==='recetario')renderRecipes();
+  if(t==='consejos')renderTips();
+  if(t==='plantillas')renderTmpls();
+}
+
+/* ── Day selector ── */
+document.addEventListener('click',e=>{
+  const d=e.target.closest('.daysel .day');
+  if(d){document.querySelectorAll('.daysel .day').forEach(x=>x.classList.remove('on'));d.classList.add('on');}
+});
+
+/* ── Toast ── */
+let toastT;
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2400);}
+
+/* ── Clock ── */
+function tick(){const d=new Date();const c=document.getElementById('clock');if(c)c.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+
+/* ── Create patient ── */
+function createPat(){toast('Paciente creada · Invitación enviada ✓');goScreen('pacientes');}
+
+/* ── Enter key on chat ── */
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement?.id==='conv-inp')sendMsg();});
+
+/* ── Init ── */
+document.addEventListener('DOMContentLoaded',()=>{
+  renderHomePats();
+  renderPacList();
+  renderChatList();
+  renderRecipes();
+  renderTips();
+  renderTmpls();
+  tick();
+  setInterval(tick,30000);
+});
+</script>
+</body>
+</html>

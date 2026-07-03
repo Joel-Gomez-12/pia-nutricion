@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>PIA Nutrición — Tu nutrición, acompañada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tl:#4A8B3B; --tl2:#6BAF5C; --tld:#356A29; --tlx:#DCEFD4;
+  --gd:#B8922E; --gdl:#E5CE82; --gdd:#7A5E16;
+  --ink:#100E0B; --sft:#5A5149; --mut:#857870;
+  --crd:#E5DDD5; --bdr:#D4C8B8; --pbg:#ECE5DD; --white:#FFFFFF;
+  --ckk:#C0633A; --ckkx:#FBE6D9;
+  --ex:#3C6E9E; --exx:#E0EBF5;
+  --tx:#7A5BA8; --txx:#EBE4F5;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;height:-webkit-fill-available;height:100dvh;font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;}
+h1,h2,.ht,.hn,.d-logo{font-family:'Playfair Display',Georgia,serif;}
+input,textarea,button,select{-webkit-appearance:none;appearance:none;font-family:inherit;}
+
+body{background:#14140F;background-image:radial-gradient(ellipse 60% 50% at 20% 50%, rgba(74,139,59,0.15) 0%, transparent 60%),radial-gradient(ellipse 40% 60% at 80% 30%, rgba(184,146,46,0.1) 0%, transparent 50%);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;min-height:-webkit-fill-available;min-height:100dvh;padding:2rem 1rem;}
+.desktop-bar{width:100%;max-width:900px;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1rem;margin-bottom:1.5rem;gap:1rem;flex-wrap:wrap;}
+.d-logo{font-size:1.2rem;font-weight:900;color:var(--white);letter-spacing:-.02em;}
+.d-logo span{color:var(--gd);}
+.d-tag{font-size:.72rem;color:rgba(255,255,255,.4);letter-spacing:.12em;margin-top:2px;font-family:'DM Sans',sans-serif;}
+.d-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.lang-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.75);border-radius:50px;padding:.3rem .9rem;font-size:.75rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.lang-btn:hover{background:rgba(255,255,255,.18);color:#fff;}
+.trial-badge{display:flex;align-items:center;gap:8px;background:rgba(184,146,46,.12);border:1px solid rgba(184,146,46,.3);border-radius:50px;padding:.35rem 1rem;font-size:.78rem;font-weight:600;color:var(--gd);}
+.trial-dot{width:6px;height:6px;border-radius:50%;background:#3DDB6E;}
+
+.phone-wrap{display:flex;align-items:flex-start;width:100%;max-width:900px;justify-content:center;}
+.phone{width:390px;flex-shrink:0;height:800px;background:var(--pbg);border-radius:44px;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px rgba(0,0,0,.5),0 0 0 8px rgba(255,255,255,.04);}
+.sbar{background:var(--tl);padding:14px 22px 8px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;color:rgba(255,255,255,.85);flex-shrink:0;position:relative;}
+.notch{width:100px;height:30px;background:var(--ink);border-radius:0 0 20px 20px;position:absolute;top:0;left:50%;transform:translateX(-50%);}
+.screens{flex:1;overflow:hidden;position:relative;}
+.sc{display:none;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;flex-direction:column;background:var(--pbg);}
+.sc.on{display:flex;}
+.sc::-webkit-scrollbar{display:none;}
+
+.bn{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--bdr);background:var(--white);flex-shrink:0;padding:8px 4px 12px;position:relative;}
+.nb{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;font-size:10px;color:var(--mut);padding:4px 0;transition:color .15s;}
+.nb.on{color:var(--tl);}
+.ni{font-size:20px;line-height:1;}
+.nd{width:4px;height:4px;border-radius:50%;background:var(--tl);opacity:0;}
+.nb.on .nd{opacity:1;}
+
+.hdr{background:var(--tl);padding:16px 18px 24px;color:#fff;flex-shrink:0;}
+.hd-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.hl{font-size:11px;opacity:.65;letter-spacing:.08em;margin-bottom:3px;text-transform:uppercase;}
+.ht{font-size:1.5rem;font-weight:900;line-height:1.1;}
+.hs{font-size:12px;opacity:.78;margin-top:4px;}
+.hi{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;flex-shrink:0;}
+
+.pad{padding:14px 16px 22px;}
+.slbl{font-size:11px;font-weight:700;letter-spacing:.09em;color:var(--mut);margin:4px 0 9px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;}
+.slbl .more{font-size:10px;color:var(--tl);cursor:pointer;text-transform:none;letter-spacing:0;font-weight:600;}
+.crd{background:var(--white);border:1px solid var(--bdr);border-radius:14px;padding:13px;margin-bottom:11px;}
+
+/* TU DÍA cards */
+.tuday{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:13px;}
+.tdc{background:var(--white);border:1px solid var(--bdr);border-radius:14px;padding:12px 9px;cursor:pointer;transition:all .15s;text-align:center;}
+.tdc:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(26,22,18,.1);}
+.tdc .tde{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;margin:0 auto 7px;}
+.tdc .tdt{font-size:12px;font-weight:700;color:var(--ink);}
+.tdc .tdm{font-size:10px;color:var(--mut);margin-top:2px;line-height:1.25;}
+.e-diet{background:var(--tlx);}.e-ex{background:var(--exx);}.e-tx{background:var(--txx);}
+
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:13px;}
+.ring{background:var(--white);border:1px solid var(--bdr);border-radius:14px;padding:13px 8px;text-align:center;}
+.ring svg{width:52px;height:52px;display:block;margin:0 auto 6px;}
+.ring .rv{font-size:13px;font-weight:700;color:var(--ink);}
+.ring .rl{font-size:10px;color:var(--mut);margin-top:1px;}
+
+.meal{display:flex;gap:11px;align-items:center;}
+.meal-ic{width:46px;height:46px;flex-shrink:0;border-radius:12px;background:var(--tlx);display:flex;align-items:center;justify-content:center;font-size:22px;}
+.meal-t{font-size:10px;font-weight:700;color:var(--tl);letter-spacing:.06em;text-transform:uppercase;}
+.meal-n{font-size:14px;font-weight:600;color:var(--ink);margin-top:1px;line-height:1.3;}
+.meal-m{font-size:11px;color:var(--mut);margin-top:2px;}
+
+.kitchen{background:var(--tld);border-radius:16px;padding:16px;color:#fff;margin-bottom:13px;cursor:pointer;}
+.kitchen .kk{font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;display:flex;align-items:center;gap:5px;}
+.kitchen .khn{font-size:1.15rem;font-weight:900;font-family:'Playfair Display',serif;margin-top:5px;}
+.kitchen .kchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;}
+.kchip{background:rgba(255,255,255,.13);border-radius:50px;padding:4px 11px;font-size:11px;font-weight:500;}
+
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:13px;}
+.qa{background:var(--white);border:1px solid var(--bdr);border-radius:14px;padding:13px 12px;cursor:pointer;transition:all .15s;display:flex;gap:10px;align-items:center;}
+.qa:hover{border-color:var(--tl);background:var(--tlx);}
+.qa.cook:hover{border-color:var(--ckk);background:var(--ckkx);}
+.qa .qe{font-size:22px;}
+.qa .ql{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.25;}
+
+/* segmented control */
+.seg{display:flex;background:var(--crd);border-radius:50px;padding:4px;margin:0 16px;}
+.seg-b{flex:1;text-align:center;padding:8px 4px;border-radius:50px;font-size:12.5px;font-weight:600;color:var(--sft);cursor:pointer;transition:all .15s;}
+.seg-b.on{background:var(--white);color:var(--tl);box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.subview{display:none;}
+.subview.on{display:block;}
+
+.daysel{display:flex;gap:7px;padding:12px 0 4px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.daysel::-webkit-scrollbar{display:none;}
+.day{flex-shrink:0;text-align:center;background:var(--white);border:1px solid var(--bdr);border-radius:13px;padding:7px 11px;cursor:pointer;transition:all .15s;}
+.day.on{background:var(--tl);border-color:var(--tl);}
+.day.on .dn,.day.on .dd{color:#fff;}
+.dn{font-size:10px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;}
+.dd{font-size:16px;font-weight:700;color:var(--ink);font-family:'Playfair Display',serif;}
+
+.mealblock{margin-bottom:13px;}
+.mbh{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;}
+.mbt{font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:7px;}
+.mbk{font-size:11px;color:var(--mut);}
+.dish{background:var(--white);border:1px solid var(--bdr);border-radius:13px;padding:11px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.dish-n{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.3;}
+.dish-d{font-size:11px;color:var(--mut);margin-top:3px;line-height:1.4;}
+.dish-tags{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap;}
+.tg{font-size:9.5px;font-weight:600;border-radius:50px;padding:2px 8px;text-transform:uppercase;letter-spacing:.03em;}
+.tg.ok{background:var(--tlx);color:var(--tl);}
+.tg.warn{background:var(--ckkx);color:var(--ckk);}
+.swap{flex-shrink:0;font-size:18px;color:var(--mut);cursor:pointer;background:var(--pbg);border:1px solid var(--bdr);border-radius:10px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;}
+.swap:hover{border-color:var(--tl);color:var(--tl);}
+
+.banner{border-radius:13px;padding:11px 13px;margin-bottom:13px;display:flex;gap:9px;align-items:flex-start;background:var(--tlx);border:1px solid var(--tl2);}
+.banner.ex{background:var(--exx);border-color:#A9C6E0;}
+.banner.tx{background:var(--txx);border-color:#C3B0E0;}
+.banner .be{font-size:18px;}
+.banner .bt{font-size:12px;color:var(--tl);line-height:1.45;font-weight:500;}
+.banner.ex .bt{color:var(--ex);}
+.banner.tx .bt{color:var(--tx);}
+.banner .bt b{font-weight:700;}
+
+/* progress summary card */
+.progc{background:var(--white);border:1px solid var(--bdr);border-radius:14px;padding:14px;margin-bottom:13px;display:flex;justify-content:space-between;align-items:center;}
+.progc .pcn{font-size:13.5px;font-weight:700;color:var(--ink);}
+.progc .pcm{font-size:11px;color:var(--mut);margin-top:2px;}
+.progc .pcv{font-family:'Playfair Display',serif;font-weight:900;font-size:1.5rem;}
+
+/* exercise item */
+.exo{background:var(--white);border:1px solid var(--bdr);border-radius:13px;padding:12px;margin-bottom:9px;display:flex;align-items:center;gap:11px;cursor:pointer;transition:all .15s;}
+.exo.done{opacity:.55;}
+.exo .exck{width:26px;height:26px;border-radius:50%;border:2px solid var(--bdr);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;}
+.exo.done .exck{background:var(--ex);border-color:var(--ex);}
+.exo .exn{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.25;}
+.exo.done .exn{text-decoration:line-through;}
+.exo .exd{font-size:11px;color:var(--mut);margin-top:2px;}
+.exo .expl{margin-left:auto;color:var(--ex);font-size:18px;flex-shrink:0;}
+
+/* treatment / med item */
+.med{background:var(--white);border:1px solid var(--bdr);border-radius:13px;padding:12px;margin-bottom:9px;display:flex;align-items:center;gap:11px;cursor:pointer;}
+.med.done{opacity:.6;}
+.med-ic{width:38px;height:38px;border-radius:11px;background:var(--txx);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.med-n{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.2;}
+.med-d{font-size:11px;color:var(--mut);margin-top:2px;}
+.med-ck{margin-left:auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--bdr);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;}
+.med.done .med-ck{background:var(--tx);border-color:var(--tx);}
+
+/* refill alert */
+.refill{background:linear-gradient(135deg,var(--tx),#5f4690);border-radius:15px;padding:14px;color:#fff;margin-bottom:13px;}
+.refill .rfk{font-size:10px;letter-spacing:.07em;text-transform:uppercase;opacity:.8;}
+.refill .rfn{font-size:14px;font-weight:700;margin-top:4px;line-height:1.3;}
+.refill .rfbtn{margin-top:11px;background:#fff;color:var(--tx);border:none;border-radius:50px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer;width:100%;}
+
+/* store product */
+.prod{background:var(--white);border:1px solid var(--bdr);border-radius:13px;padding:12px;margin-bottom:9px;display:flex;align-items:center;gap:11px;}
+.prod-ic{width:46px;height:46px;border-radius:12px;background:var(--txx);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.prod-n{font-size:13px;font-weight:600;color:var(--ink);line-height:1.25;}
+.prod-d{font-size:10.5px;color:var(--mut);margin-top:1px;}
+.prod-p{font-size:13px;font-weight:700;color:var(--tx);margin-top:3px;}
+.prod-add{margin-left:auto;background:var(--tx);color:#fff;border:none;border-radius:50px;padding:8px 15px;font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0;}
+
+/* COCINA */
+.ticket-cta{background:linear-gradient(135deg,var(--ckk),#a8512e);border-radius:15px;padding:15px;display:flex;gap:13px;align-items:center;cursor:pointer;margin-bottom:14px;color:#fff;}
+.ticket-cta .tce{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.ticket-cta .tct{font-size:14px;font-weight:700;}
+.ticket-cta .tcm{font-size:11px;opacity:.85;margin-top:1px;}
+.ticket-cta .tcar{margin-left:auto;font-size:20px;opacity:.8;}
+.srch{width:100%;border:1.5px solid var(--bdr);border-radius:50px;padding:10px 16px;font-size:13px;color:var(--ink);background:var(--white);outline:none;margin-bottom:11px;}
+.catchips{display:flex;gap:7px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:13px;padding-bottom:2px;}
+.catchips::-webkit-scrollbar{display:none;}
+.catc{flex-shrink:0;background:var(--white);border:1px solid var(--bdr);border-radius:50px;padding:6px 13px;font-size:12px;color:var(--sft);cursor:pointer;white-space:nowrap;}
+.catc.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+.ingr{background:var(--white);border:1px solid var(--bdr);border-radius:13px;padding:11px 12px;margin-bottom:8px;display:flex;align-items:center;gap:11px;}
+.ingr-ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.ic-prot{background:#FBE0E0;}.ic-carb{background:#F3E7CE;}.ic-verd{background:var(--tlx);}.ic-lact{background:#E0EBF5;}.ic-otro{background:var(--crd);}
+.ingr-n{font-size:13px;font-weight:600;color:var(--ink);line-height:1.2;}
+.ingr-c{font-size:10.5px;color:var(--mut);margin-top:1px;}
+.qtyc{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0;}
+.qb{width:26px;height:26px;border-radius:8px;border:1px solid var(--bdr);background:var(--pbg);color:var(--sft);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.qv{font-size:12px;font-weight:600;color:var(--ink);min-width:46px;text-align:center;}
+.gen-cta{background:var(--tld);border-radius:15px;padding:16px;display:flex;gap:13px;align-items:center;cursor:pointer;margin-bottom:14px;color:#fff;}
+.gen-cta .ge{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;}
+.gen-cta .gt{font-size:14px;font-weight:700;line-height:1.25;}
+.gen-cta .gm{font-size:11px;opacity:.82;margin-top:2px;}
+.gen-cta .gar{margin-left:auto;font-size:20px;opacity:.8;}
+.skel{background:var(--white);border:1px solid var(--bdr);border-radius:14px;height:96px;margin-bottom:11px;position:relative;overflow:hidden;}
+.skel::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-100%);animation:sh 1.2s infinite;}
+@keyframes sh{100%{transform:translateX(100%);}}
+.loadnote{text-align:center;font-size:12px;color:var(--mut);margin-bottom:13px;}
+.rcard{background:var(--white);border:1px solid var(--bdr);border-radius:14px;padding:13px;margin-bottom:11px;cursor:pointer;transition:all .15s;}
+.rcard:hover{border-color:var(--tl);box-shadow:0 6px 18px rgba(26,22,18,.08);}
+.rcard-n{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.25;font-family:'Playfair Display',serif;}
+.rcard-d{font-size:11.5px;color:var(--mut);margin-top:4px;line-height:1.4;}
+.rmeta{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap;}
+.rm{font-size:10.5px;font-weight:600;color:var(--sft);background:var(--pbg);border-radius:50px;padding:3px 9px;display:flex;align-items:center;gap:4px;}
+.macrobar{display:flex;height:6px;border-radius:50px;overflow:hidden;margin-top:10px;}
+.macrobar .mp{background:#E47B7B;}.macrobar .mc{background:var(--gd);}.macrobar .mg{background:var(--tl2);}
+.macroleg{display:flex;gap:11px;margin-top:6px;}
+.ml{font-size:10px;color:var(--mut);display:flex;align-items:center;gap:4px;}
+.mldot{width:7px;height:7px;border-radius:50%;}
+.rtags{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap;}
+.rd-hero{background:var(--tl);padding:16px 18px 20px;color:#fff;flex-shrink:0;}
+.rd-back{font-size:13px;opacity:.85;cursor:pointer;display:inline-flex;align-items:center;gap:5px;margin-bottom:10px;}
+.rd-title{font-size:1.4rem;font-weight:900;line-height:1.12;}
+.rd-desc{font-size:12.5px;opacity:.85;margin-top:6px;line-height:1.45;}
+.rd-sec{font-size:11px;font-weight:700;letter-spacing:.09em;color:var(--mut);margin:14px 0 9px;text-transform:uppercase;}
+.usechips{display:flex;flex-wrap:wrap;gap:7px;}
+.uc{font-size:12px;border-radius:50px;padding:6px 12px;display:flex;align-items:center;gap:5px;}
+.uc.have{background:var(--tlx);color:var(--tld);border:1px solid var(--tl2);}
+.uc.miss{background:var(--ckkx);color:var(--ckk);border:1px solid #EDC4AE;}
+.step{display:flex;gap:11px;margin-bottom:12px;align-items:flex-start;}
+.step-n{width:26px;height:26px;border-radius:50%;background:var(--tl);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.step-t{font-size:13px;color:var(--ink);line-height:1.5;}
+.cookbtn{width:100%;background:var(--tld);color:#fff;border:none;border-radius:13px;padding:14px;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.scan{flex:1;background:#16201A;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;position:relative;}
+.scan-frame{width:200px;height:300px;border:2px dashed rgba(255,255,255,.4);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:60px;margin-bottom:24px;background:rgba(255,255,255,.04);position:relative;}
+.scanline{position:absolute;left:8px;right:8px;height:2px;background:var(--tl2);box-shadow:0 0 12px var(--tl2);top:10%;display:none;}
+.scanning .scanline{display:block;animation:scanmove 1.4s ease-in-out infinite;}
+@keyframes scanmove{0%{top:8%;}100%{top:90%;}}
+.scan-t{color:#fff;font-size:1.05rem;font-weight:700;text-align:center;margin-bottom:6px;font-family:'Playfair Display',serif;}
+.scan-s{color:rgba(255,255,255,.6);font-size:12.5px;text-align:center;margin-bottom:24px;max-width:240px;line-height:1.5;}
+.scan-btn{background:#fff;color:var(--tld);border:none;border-radius:50px;padding:14px 34px;font-size:14px;font-weight:700;cursor:pointer;}
+.scan-x{position:absolute;top:18px;left:18px;color:#fff;font-size:22px;cursor:pointer;opacity:.8;}
+
+.bigstat{background:var(--white);border:1px solid var(--bdr);border-radius:14px;padding:15px;margin-bottom:11px;text-align:center;}
+.bigstat .bn2{font-size:2rem;font-weight:900;color:var(--tl);font-family:'Playfair Display',serif;line-height:1;}
+.bigstat .bl{font-size:11px;color:var(--mut);margin-top:4px;text-transform:uppercase;letter-spacing:.06em;}
+.bigstat .bd{font-size:11px;color:var(--tl2);font-weight:600;margin-top:6px;}
+.chart{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;height:120px;padding:8px 2px 0;}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end;}
+.barf{width:100%;max-width:22px;background:linear-gradient(180deg,var(--tl2),var(--tl));border-radius:6px 6px 0 0;}
+.barl{font-size:9px;color:var(--mut);}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:11px;}
+.sg{background:var(--white);border:1px solid var(--bdr);border-radius:13px;padding:12px;}
+.sg .sgn{font-size:1.3rem;font-weight:800;color:var(--ink);font-family:'Playfair Display',serif;}
+.sg .sgl{font-size:10.5px;color:var(--mut);margin-top:2px;}
+
+.prof-top{display:flex;align-items:center;gap:13px;margin-bottom:14px;}
+.prof-av{width:62px;height:62px;border-radius:18px;background:var(--tl);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Playfair Display',serif;font-weight:900;font-size:26px;flex-shrink:0;}
+.prof-nm{font-size:1.2rem;font-weight:900;color:var(--ink);font-family:'Playfair Display',serif;}
+.prof-sub{font-size:12px;color:var(--mut);margin-top:2px;}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--bdr);cursor:pointer;}
+.row:last-child{border-bottom:none;}
+.row .rk{font-size:13px;color:var(--ink);display:flex;align-items:center;gap:10px;}
+.row .rk .re{font-size:16px;width:22px;text-align:center;}
+.row .rv2{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px;}
+.chev{color:var(--bdr);font-size:16px;}
+.intol{display:flex;flex-wrap:wrap;gap:7px;}
+.itag{background:var(--ckkx);color:var(--ckk);border:1px solid #EDC4AE;border-radius:50px;padding:6px 13px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;}
+.itag .ix{opacity:.6;font-size:11px;}
+.iadd{border:1px dashed var(--bdr);color:var(--mut);border-radius:50px;padding:6px 13px;font-size:12px;cursor:pointer;background:none;}
+.clinic{display:flex;align-items:center;gap:11px;}
+.clinic-lg{width:44px;height:44px;border-radius:12px;background:var(--tlx);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+
+.chat-av{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--tl2),var(--tl) 75%);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Playfair Display',serif;font-weight:900;font-size:17px;flex-shrink:0;}
+.dot{width:7px;height:7px;border-radius:50%;background:#3DDB6E;display:inline-block;}
+.cmsg{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:10px;}
+.cmsg::-webkit-scrollbar{display:none;}
+.mrow{max-width:82%;align-self:flex-start;}
+.mrow.self{align-self:flex-end;text-align:right;}
+.msndr{font-size:10px;font-weight:700;color:var(--mut);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em;}
+.msg{padding:10px 14px;border-radius:16px;font-size:13px;line-height:1.5;display:inline-block;text-align:left;}
+.msg.am{background:var(--white);border:1px solid var(--bdr);color:var(--ink);border-bottom-left-radius:4px;border-left:3px solid var(--tl);}
+.msg.um{background:var(--tl);color:#fff;border-bottom-right-radius:4px;}
+.csug{padding:0 14px 8px;display:flex;flex-wrap:wrap;gap:6px;flex-shrink:0;}
+.cinbar{padding:11px 14px;background:var(--white);border-top:1px solid var(--bdr);display:flex;gap:9px;align-items:center;flex-shrink:0;}
+.cinp{flex:1;border:1.5px solid var(--bdr);border-radius:50px;padding:9px 16px;font-size:13px;color:var(--ink);background:var(--pbg);outline:none;}
+.csnd{width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;background:var(--tl);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;}
+
+.toast{position:absolute;left:50%;bottom:80px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;padding:11px 18px;border-radius:50px;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:all .3s;z-index:30;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ===== RECORDATORIOS / PUSH ===== */
+.rem-intro{background:var(--tld);border-radius:15px;padding:15px;color:#fff;margin-bottom:14px;display:flex;gap:12px;align-items:center;}
+.rem-intro .ri-e{font-size:24px;}
+.rem-intro .ri-t{font-size:13.5px;font-weight:700;}
+.rem-intro .ri-s{font-size:11.5px;opacity:.85;margin-top:2px;line-height:1.35;}
+.try-btn{width:100%;background:var(--gd);color:#fff;border:none;border-radius:12px;padding:13px;font-size:13.5px;font-weight:700;cursor:pointer;margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.rem{background:var(--white);border:1px solid var(--bdr);border-radius:13px;padding:11px 12px;margin-bottom:8px;display:flex;align-items:center;gap:12px;}
+.rem.off{opacity:.5;}
+.rem-ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.rem-n{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.2;}
+.rem-b{font-size:11px;color:var(--mut);margin-top:1px;}
+.rem-time{font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;color:var(--tl);margin-left:auto;}
+.sw{width:42px;height:25px;border-radius:50px;background:var(--bdr);position:relative;flex-shrink:0;cursor:pointer;transition:background .2s;}
+.sw.on{background:var(--tl);}
+.sw::after{content:'';position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 4px rgba(0,0,0,.25);}
+.sw.on::after{left:19px;}
+.push{position:absolute;top:10px;left:10px;right:10px;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-radius:18px;padding:11px 13px;display:flex;gap:11px;align-items:flex-start;box-shadow:0 14px 38px rgba(0,0,0,.3);z-index:60;transform:translateY(-160%);transition:transform .45s cubic-bezier(.2,.9,.3,1.25);cursor:pointer;}
+.push.show{transform:translateY(0);}
+.push-ic{width:38px;height:38px;border-radius:10px;background:var(--tl);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.push-b{flex:1;min-width:0;}
+.push-hd{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--mut);margin-bottom:2px;}
+.push-hd b{font-weight:700;color:var(--sft);letter-spacing:.02em;}
+.push-t{font-size:13px;font-weight:700;color:var(--ink);line-height:1.2;}
+.push-m{font-size:12px;color:var(--sft);margin-top:1px;line-height:1.3;}
+
+/* ===== CHECK-IN MATUTINO ===== */
+.morning{background:linear-gradient(135deg,var(--gd),#9c7b22);border-radius:15px;padding:15px;color:#fff;margin-bottom:14px;display:flex;gap:12px;align-items:center;cursor:pointer;}
+.morning .mo-e{font-size:26px;}
+.morning .mo-t{font-size:14px;font-weight:700;}
+.morning .mo-s{font-size:11.5px;opacity:.92;margin-top:2px;line-height:1.3;}
+.morning .mo-ar{margin-left:auto;font-size:20px;opacity:.85;}
+.task{background:var(--white);border:1px solid var(--bdr);border-radius:12px;padding:11px 12px;margin-bottom:7px;display:flex;align-items:center;gap:11px;cursor:pointer;}
+.task.done{background:var(--tlx);border-color:var(--tl2);}
+.task .tk-ic{font-size:18px;flex-shrink:0;width:24px;text-align:center;}
+.task .tk-n{font-size:13.5px;font-weight:500;color:var(--ink);flex:1;}
+.task.done .tk-n{color:var(--mut);}
+.task .tk-ck{width:24px;height:24px;border-radius:7px;border:2px solid var(--bdr);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;}
+.task.done .tk-ck{background:var(--tl);border-color:var(--tl);}
+.moods{display:flex;gap:8px;margin:4px 0 8px;}
+.mood{flex:1;text-align:center;background:var(--white);border:1px solid var(--bdr);border-radius:12px;padding:10px 0;font-size:22px;cursor:pointer;transition:all .15s;}
+.mood.on{border-color:var(--gd);background:#FBF3DF;transform:scale(1.05);}
+.save-btn{width:100%;background:var(--tl);color:#fff;border:none;border-radius:13px;padding:14px;font-size:14px;font-weight:700;cursor:pointer;margin-top:6px;}
+.ci-result{text-align:center;padding:14px 8px;}
+.ci-ring{width:120px;height:120px;margin:0 auto 14px;position:relative;}
+.ci-ring svg{width:120px;height:120px;}
+.ci-ring .cv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ci-ring .cv .cn{font-family:'Playfair Display',serif;font-weight:900;font-size:2rem;color:var(--tl);line-height:1;}
+.ci-ring .cv .cl{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;}
+.ci-msg{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px;font-family:'Playfair Display',serif;}
+.ci-sub{font-size:12.5px;color:var(--sft);line-height:1.5;margin-bottom:16px;}
+.streak{display:inline-flex;align-items:center;gap:8px;background:var(--ckkx);color:var(--ckk);border-radius:50px;padding:8px 18px;font-size:14px;font-weight:700;margin-bottom:16px;}
+.week-strip{display:flex;justify-content:space-between;gap:5px;margin:8px 0 4px;}
+.wd{flex:1;text-align:center;}
+.wd .wdot{width:100%;max-width:30px;aspect-ratio:1;border-radius:9px;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:13px;background:var(--crd);color:var(--mut);}
+.wd .wdot.full{background:var(--tl);color:#fff;}
+.wd .wdot.mid{background:var(--tl2);color:#fff;}
+.wd .wdl{font-size:9px;color:var(--mut);}
+
+@media (max-width:500px){
+  body{padding:0;background:var(--pbg);}
+  .desktop-bar{display:none;}
+  .phone-wrap{max-width:100%;}
+  .phone{width:100vw;height:100vh;height:-webkit-fill-available;height:100dvh;border-radius:0;box-shadow:none;}
+  .notch{display:none;}
+  .sbar{padding-top:max(14px,env(safe-area-inset-top));padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));}
+  .bn{padding-bottom:max(12px,env(safe-area-inset-bottom));}
+  .toast{bottom:calc(80px + env(safe-area-inset-bottom));}
+}
+</style>
+</head>
+<body>
+
+<div class="desktop-bar">
+  <div><div class="d-logo">PIA <span>Nutrición</span></div><div class="d-tag" data-i18n="tag.uppercase">PORTAL DEL PACIENTE</div></div>
+  <div class="d-right">
+    <button id="lang-btn" class="lang-btn" onclick="toggleLang()">🌐 EN</button>
+    <div class="trial-badge"><span class="trial-dot"></span><span data-i18n="plan.status">Plan activo · Clínica Vital</span></div>
+  </div>
+</div>
+
+<div class="phone-wrap">
+<div class="phone">
+
+  <div class="sbar"><span id="clock">9:41</span><div class="notch"></div><span>●●● Wi-Fi 100%</span></div>
+
+  <div class="screens">
+
+    <!-- ===== HOME ===== -->
+    <div class="sc on" id="s-home">
+      <div class="hdr">
+        <div class="hd-top">
+          <div>
+            <div class="hl" data-i18n="home.kicker">MARTES · BUENAS NOCHES</div>
+            <div class="ht"><span data-i18n="home.greet">Hola</span>, <span id="u-nm">Carla</span></div>
+            <div class="hs" data-i18n="home.subtitle">Vas por buen camino. Sigamos hoy.</div>
+          </div>
+          <div class="hi" onclick="openReminders()">🔔</div>
+        </div>
+      </div>
+      <div class="pad">
+        <div class="morning" onclick="openCheckin()">
+          <span class="mo-e">☀️</span>
+          <div style="flex:1;"><div class="mo-t" data-i18n="home.morning.t">Buenos días, Carla</div><div class="mo-s" data-i18n="home.morning.s">¿Cómo fue ayer? Repásalo en 20 segundos</div></div>
+          <span class="mo-ar">›</span>
+        </div>
+        <div class="rem-intro" onclick="openReminders()" style="cursor:pointer;margin-bottom:14px;">
+          <span class="ri-e">🔔</span>
+          <div style="flex:1;"><div class="ri-t" data-i18n="home.rem.t">Avisos activados</div><div class="ri-s"><span data-i18n="home.rem.s">Próximo: Comida · 14:00</span></div></div>
+          <span style="opacity:.7;">›</span>
+        </div>
+        <div class="slbl"><span data-i18n="home.section.day">Tu día de hoy</span><span class="more" onclick="go('plan')" data-i18n="home.seeplan">Ver plan</span></div>
+        <div class="tuday">
+          <div class="tdc" onclick="go('plan');setPlanSub('dieta')"><div class="tde e-diet">🥗</div><div class="tdt" data-i18n="td.diet">Dieta</div><div class="tdm" data-i18n="td.diet.m">Comida 14:00</div></div>
+          <div class="tdc" onclick="go('plan');setPlanSub('ejercicio')"><div class="tde e-ex">🏋️</div><div class="tdt" data-i18n="td.ex">Ejercicio</div><div class="tdm"><span id="home-ex">0/5</span> · 25 min</div></div>
+          <div class="tdc" onclick="go('plan');setPlanSub('tratamiento')"><div class="tde e-tx">💊</div><div class="tdt" data-i18n="td.tx">Tratamiento</div><div class="tdm"><span id="home-tx">2/4</span> <span data-i18n="td.tx.m">tomas</span></div></div>
+        </div>
+
+        <div class="kitchen" onclick="go('cocina');setSub('recetas')">
+          <div class="kk">✨ <span data-i18n="home.kitchen.k">Tu cocina hoy</span></div>
+          <div class="khn"><span id="k-count">14</span> <span data-i18n="home.kitchen.h">ingredientes en tu despensa</span></div>
+          <div class="kchips">
+            <span class="kchip" data-i18n="home.kitchen.c1">Proteína · 6</span>
+            <span class="kchip" data-i18n="home.kitchen.c2">Carbohidrato · 3</span>
+            <span class="kchip" data-i18n="home.kitchen.c3">Verdura · 3</span>
+          </div>
+        </div>
+
+        <div class="slbl"><span data-i18n="home.section.today">Hoy</span></div>
+        <div class="rings">
+          <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--crd)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--tl)" stroke-width="4" stroke-dasharray="68 94" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg><div class="rv">1.180</div><div class="rl" data-i18n="home.ring.kcal">de 1.650 kcal</div></div>
+          <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--crd)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--tl2)" stroke-width="4" stroke-dasharray="56 94" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg><div class="rv">1,2 L</div><div class="rl" data-i18n="home.ring.water">de 2 L agua</div></div>
+          <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--crd)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--gd)" stroke-width="4" stroke-dasharray="85 94" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg><div class="rv">90%</div><div class="rl" data-i18n="home.ring.adh">adherencia</div></div>
+        </div>
+
+        <div class="slbl"><span data-i18n="home.section.quick">Accesos rápidos</span></div>
+        <div class="quick">
+          <div class="qa cook" onclick="go('cocina');setSub('despensa');openScan()"><span class="qe">📸</span><span class="ql" data-i18n="home.qa.ticket">Subir ticket</span></div>
+          <div class="qa cook" onclick="go('cocina');setSub('recetas')"><span class="qe">🍳</span><span class="ql" data-i18n="home.qa.cook">¿Qué cocino hoy?</span></div>
+          <div class="qa" onclick="go('plan');setPlanSub('tratamiento')"><span class="qe">💊</span><span class="ql" data-i18n="home.qa.tx">Mi tratamiento</span></div>
+          <div class="qa" onclick="go('progreso')"><span class="qe">📈</span><span class="ql" data-i18n="home.qa.prog">Mi progreso</span></div>
+        </div>
+
+        <div class="banner"><span class="be">💡</span><span class="bt" data-i18n="home.tip"><b>Consejo de Laura, tu nutricionista:</b> recuerda beber un vaso de agua antes de cada comida. Te ayuda con la saciedad.</span></div>
+      </div>
+    </div>
+
+    <!-- ===== MI PLAN (Dieta / Ejercicio / Tratamiento) ===== -->
+    <div class="sc" id="s-plan">
+      <div class="hdr">
+        <div class="hd-top">
+          <div>
+            <div class="hl" data-i18n="plan.kicker">PROGRAMA PERSONALIZADO</div>
+            <div class="ht" data-i18n="plan.title">Mi plan</div>
+            <div class="hs" data-i18n="plan.subtitle">Prescrito por Laura · Clínica Vital</div>
+          </div>
+          <div class="hi" onclick="go('chat')">💬</div>
+        </div>
+      </div>
+      <div style="padding-top:14px;">
+        <div class="seg">
+          <div class="seg-b on" id="pseg-dieta" onclick="setPlanSub('dieta')" data-i18n="plan.seg.dieta">Dieta</div>
+          <div class="seg-b" id="pseg-ejercicio" onclick="setPlanSub('ejercicio')" data-i18n="plan.seg.ex">Ejercicio</div>
+          <div class="seg-b" id="pseg-tratamiento" onclick="setPlanSub('tratamiento')" data-i18n="plan.seg.tx">Tratamiento</div>
+        </div>
+      </div>
+
+      <!-- DIETA -->
+      <div class="subview on" id="psub-dieta">
+        <div style="padding:0 16px;"><div class="daysel">
+          <div class="day"><div class="dn" data-i18n="day.lun">Lun</div><div class="dd">9</div></div>
+          <div class="day on"><div class="dn" data-i18n="day.mar">Mar</div><div class="dd">10</div></div>
+          <div class="day"><div class="dn" data-i18n="day.mie">Mié</div><div class="dd">11</div></div>
+          <div class="day"><div class="dn" data-i18n="day.jue">Jue</div><div class="dd">12</div></div>
+          <div class="day"><div class="dn" data-i18n="day.vie">Vie</div><div class="dd">13</div></div>
+          <div class="day"><div class="dn" data-i18n="day.sab">Sáb</div><div class="dd">14</div></div>
+          <div class="day"><div class="dn" data-i18n="day.dom">Dom</div><div class="dd">15</div></div>
+        </div></div>
+        <div class="pad" style="padding-top:6px;">
+          <div class="banner"><span class="be">🚫</span><span class="bt" data-i18n="plan.filtered">Tu plan está filtrado automáticamente: <b>sin lactosa</b> y <b>sin gluten</b>. Todos los platos respetan tus intolerancias.</span></div>
+          <div class="mealblock"><div class="mbh"><div class="mbt">🌅 <span data-i18n="plan.breakfast">Desayuno</span></div><div class="mbk">08:00 · 340 kcal</div></div>
+            <div class="dish"><div><div class="dish-n" data-i18n="plan.b.dish">Tostada de pan sin gluten con aguacate y huevo poché</div><div class="dish-d" data-i18n="plan.b.macros">340 kcal · 18g proteína · 12g grasa</div><div class="dish-tags"><span class="tg ok" data-i18n="tag.nolactose">SIN LACTOSA</span><span class="tg ok" data-i18n="tag.nogluten">SIN GLUTEN</span></div></div><div class="swap">⇄</div></div>
+          </div>
+          <div class="mealblock"><div class="mbh"><div class="mbt">🥗 <span data-i18n="plan.lunch">Comida</span></div><div class="mbk">14:00 · 520 kcal</div></div>
+            <div class="dish"><div><div class="dish-n" data-i18n="plan.l.dish">Bowl de quinoa, pollo a la plancha y aguacate</div><div class="dish-d" data-i18n="plan.l.macros">520 kcal · 38g proteína · verduras de temporada</div><div class="dish-tags"><span class="tg ok" data-i18n="tag.nolactose">SIN LACTOSA</span><span class="tg ok" data-i18n="tag.highprot">RICO EN PROTEÍNA</span></div></div><div class="swap">⇄</div></div>
+          </div>
+          <div class="mealblock"><div class="mbh"><div class="mbt">🍎 <span data-i18n="plan.snack">Merienda</span></div><div class="mbk">17:30 · 150 kcal</div></div>
+            <div class="dish"><div><div class="dish-n" data-i18n="plan.s.dish">Yogur de coco con frutos rojos</div><div class="dish-d" data-i18n="plan.s.macros">150 kcal · 6g proteína · antioxidantes</div><div class="dish-tags"><span class="tg ok" data-i18n="tag.nolactose">SIN LACTOSA</span></div></div><div class="swap">⇄</div></div>
+          </div>
+          <div class="mealblock"><div class="mbh"><div class="mbt">🌙 <span data-i18n="plan.dinner">Cena</span></div><div class="mbk">21:00 · 410 kcal</div></div>
+            <div class="dish"><div><div class="dish-n" data-i18n="plan.d.dish">Salmón al horno con brócoli y boniato</div><div class="dish-d" data-i18n="plan.d.macros">410 kcal · 32g proteína · omega-3</div><div class="dish-tags"><span class="tg ok" data-i18n="tag.nogluten">SIN GLUTEN</span><span class="tg ok" data-i18n="tag.omega">OMEGA-3</span></div></div><div class="swap">⇄</div></div>
+          </div>
+          <div class="crd" style="text-align:center;background:var(--ckkx);border-color:var(--ckk);cursor:pointer;" onclick="go('cocina');setSub('recetas')"><div style="font-size:13px;font-weight:600;color:var(--ckk);" data-i18n="plan.cook.cta">🍳 ¿Cocinar con lo que tienes en casa? Ve a Cocina →</div></div>
+        </div>
+      </div>
+
+      <!-- EJERCICIO -->
+      <div class="subview" id="psub-ejercicio">
+        <div class="pad">
+          <div class="progc"><div><div class="pcn" data-i18n="ex.routine">Rutina de hoy · Tren inferior</div><div class="pcm" data-i18n="ex.routine.m">Fuerza · 25 min · nivel adaptado a ti</div></div><div class="pcv" style="color:var(--ex)"><span id="ex-count">0</span>/5</div></div>
+          <div class="banner ex"><span class="be">🏋️</span><span class="bt" data-i18n="ex.note"><b>Adaptada a tu objetivo</b> (perder grasa) y a tu nivel de actividad. Sin material, en casa.</span></div>
+          <div id="ex-list"></div>
+          <button class="cookbtn" style="background:var(--ex)" onclick="completeEx()">✅ <span data-i18n="ex.done">Marcar rutina completada</span></button>
+        </div>
+      </div>
+
+      <!-- TRATAMIENTO -->
+      <div class="subview" id="psub-tratamiento">
+        <div class="pad">
+          <div class="banner tx"><span class="be">🩺</span><span class="bt" data-i18n="tx.note"><b>Pauta recomendada por Laura.</b> Tu tratamiento y complementos para acompañar tu plan.</span></div>
+          <div class="slbl"><span data-i18n="tx.today">Tomas de hoy</span><span style="font-size:11px;color:var(--tx);font-weight:700;text-transform:none;letter-spacing:0;"><span id="tx-count">2</span>/4</span></div>
+          <div id="tx-list"></div>
+
+          <div class="refill">
+            <div class="rfk" data-i18n="tx.refill.k">⚠️ Te queda poco</div>
+            <div class="rfn" data-i18n="tx.refill.n">Tu Omega-3 se acaba en 5 días. Repón desde tu clínica y recíbelo en casa.</div>
+            <button class="rfbtn" onclick="toast('toast.refill')" data-i18n="tx.refill.btn">Reponer · 29,90 €</button>
+          </div>
+
+          <div class="slbl"><span data-i18n="tx.store">Recomendado para ti</span><span style="font-size:10px;color:var(--mut);text-transform:none;letter-spacing:0;font-weight:500;" data-i18n="tx.store.by">Tienda de Clínica Vital</span></div>
+          <div id="store-list"></div>
+          <div style="font-size:10.5px;color:var(--mut);text-align:center;line-height:1.4;margin-top:4px;" data-i18n="tx.store.note">Productos validados por tu nutricionista. Tu clínica gestiona el envío.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== COCINA ===== -->
+    <div class="sc" id="s-cocina">
+      <div class="hdr"><div class="hd-top"><div><div class="hl" data-i18n="cocina.kicker">TICKET · DESPENSA · RECETAS</div><div class="ht" data-i18n="cocina.title">Cocina</div><div class="hs" data-i18n="cocina.subtitle">Cocina con lo que tienes, sin salirte de tu plan</div></div><div class="hi" onclick="openScan()">📸</div></div></div>
+      <div style="padding-top:14px;"><div class="seg">
+        <div class="seg-b on" id="seg-despensa" onclick="setSub('despensa')" data-i18n="cocina.seg.despensa">Despensa</div>
+        <div class="seg-b" id="seg-recetas" onclick="setSub('recetas')" data-i18n="cocina.seg.recetas">Recetas</div>
+      </div></div>
+      <div class="pad">
+        <div class="subview on" id="sub-despensa">
+          <div class="ticket-cta" onclick="openScan()"><div class="tce">📸</div><div><div class="tct" data-i18n="desp.ticket.t">Subir ticket de compra</div><div class="tcm" data-i18n="desp.ticket.m">Foto del ticket → tu despensa se actualiza sola</div></div><div class="tcar">›</div></div>
+          <input class="srch" data-i18n-placeholder="desp.search" placeholder="Buscar en la despensa…" oninput="renderDespensa(this.value)">
+          <div class="catchips" id="catchips"></div>
+          <div id="despensa-list"></div>
+        </div>
+        <div class="subview" id="sub-recetas">
+          <div class="gen-cta" onclick="generarRecetas()"><div class="ge">✨</div><div><div class="gt" data-i18n="rec.gen.t">Generar 3 recetas para hoy</div><div class="gm"><span id="gen-count">14</span> <span data-i18n="rec.gen.m">ingredientes · tu objetivo · sin lactosa/gluten</span></div></div><div class="gar">→</div></div>
+          <div class="banner"><span class="be">🩺</span><span class="bt" data-i18n="rec.aligned"><b>Alineado con tu plan de Laura.</b> ALMA solo te propone recetas que encajan en tus calorías y respetan tus intolerancias.</span></div>
+          <div id="recetas-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RECIPE DETAIL ===== -->
+    <div class="sc" id="s-receta">
+      <div class="rd-hero">
+        <div class="rd-back" onclick="go('cocina');setSub('recetas')">‹ <span data-i18n="rd.back">Recetas</span></div>
+        <div class="rd-title" id="rd-title">—</div>
+        <div class="rd-desc" id="rd-desc">—</div>
+        <div class="rmeta" id="rd-meta" style="margin-top:11px;"></div>
+      </div>
+      <div class="pad">
+        <div class="rtags" id="rd-tags" style="margin-bottom:6px;"></div>
+        <div class="macrobar" id="rd-macrobar"></div>
+        <div class="macroleg" id="rd-macroleg"></div>
+        <div class="rd-sec" data-i18n="rd.use">Usa de tu despensa</div>
+        <div class="usechips" id="rd-have"></div>
+        <div class="rd-sec" data-i18n="rd.miss">Te falta</div>
+        <div class="usechips" id="rd-miss"></div>
+        <div class="rd-sec" data-i18n="rd.steps">Pasos</div>
+        <div id="rd-steps"></div>
+        <button class="cookbtn" onclick="markCooked()">🍽 <span data-i18n="rd.cook">Marcar como cocinada</span></button>
+      </div>
+    </div>
+
+    <!-- ===== TICKET SCAN ===== -->
+    <div class="sc" id="s-scan">
+      <div class="scan" id="scan-box">
+        <div class="scan-x" onclick="go('cocina');setSub('despensa')">✕</div>
+        <div class="scan-frame"><span id="scan-emoji">🧾</span><div class="scanline"></div></div>
+        <div class="scan-t" id="scan-t" data-i18n="scan.t">Encuadra tu ticket de compra</div>
+        <div class="scan-s" id="scan-s" data-i18n="scan.s">Haz una foto del ticket y ALMA reconocerá los productos para añadirlos a tu despensa.</div>
+        <button class="scan-btn" id="scan-btn" onclick="doScan()" data-i18n="scan.btn">📸 Analizar ticket</button>
+      </div>
+    </div>
+
+    <!-- ===== PROGRESO ===== -->
+    <div class="sc" id="s-progreso">
+      <div class="hdr"><div class="hd-top"><div>
+        <div class="rd-back" style="opacity:.85;cursor:pointer;margin-bottom:8px;font-size:13px;" onclick="go('home')">‹ <span data-i18n="rd.home">Inicio</span></div>
+        <div class="hl" data-i18n="prog.kicker">TU EVOLUCIÓN</div><div class="ht" data-i18n="prog.title">Mi progreso</div><div class="hs" data-i18n="prog.subtitle">8 semanas contigo, Carla</div>
+      </div></div></div>
+      <div class="pad">
+        <div class="bigstat"><div class="bn2">−4,2 kg</div><div class="bl" data-i18n="prog.lost">peso perdido</div><div class="bd" data-i18n="prog.goal">Objetivo: −6 kg · vas al 70%</div></div>
+        <div class="slbl"><span data-i18n="prog.weekly">Peso por semana (kg)</span></div>
+        <div class="crd"><div class="chart">
+          <div class="bar"><div class="barf" style="height:100%"></div><div class="barl">S1</div></div>
+          <div class="bar"><div class="barf" style="height:92%"></div><div class="barl">S2</div></div>
+          <div class="bar"><div class="barf" style="height:88%"></div><div class="barl">S3</div></div>
+          <div class="bar"><div class="barf" style="height:83%"></div><div class="barl">S4</div></div>
+          <div class="bar"><div class="barf" style="height:80%"></div><div class="barl">S5</div></div>
+          <div class="bar"><div class="barf" style="height:76%"></div><div class="barl">S6</div></div>
+          <div class="bar"><div class="barf" style="height:72%"></div><div class="barl">S7</div></div>
+          <div class="bar"><div class="barf" style="height:68%"></div><div class="barl">S8</div></div>
+        </div></div>
+        <div class="statgrid">
+          <div class="sg"><div class="sgn">90%</div><div class="sgl" data-i18n="prog.adh">Adherencia media</div></div>
+          <div class="sg"><div class="sgn">12</div><div class="sgl" data-i18n="prog.streak">Días seguidos 🔥</div></div>
+          <div class="sg"><div class="sgn">18</div><div class="sgl" data-i18n="prog.workouts">Rutinas hechas 🏋️</div></div>
+          <div class="sg"><div class="sgn">7</div><div class="sgl" data-i18n="prog.cooked">Recetas cocinadas 🍳</div></div>
+        </div>
+        <div class="banner"><span class="be">🎉</span><span class="bt" data-i18n="prog.note"><b>¡Buen trabajo!</b> Dieta, ejercicio y tratamiento al día están disparando tu adherencia. Laura lo verá en tu próxima revisión.</span></div>
+      </div>
+    </div>
+
+    <!-- ===== CHAT ===== -->
+    <div class="sc" id="s-chat">
+      <div class="hdr" style="padding:12px 16px;"><div class="hd-top">
+        <div style="display:flex;align-items:center;gap:11px;"><div class="chat-av">A</div><div><div class="ht" style="font-size:1.1rem;">ALMA</div><div class="hs" style="display:flex;align-items:center;gap:6px;"><span class="dot"></span><span data-i18n="chat.online">Asistente de nutrición · En línea</span></div></div></div>
+        <div class="hi" onclick="go('home')">✕</div>
+      </div></div>
+      <div class="cmsg" id="chat-msgs">
+        <div class="mrow"><div class="msndr">ALMA</div><div class="msg am" data-i18n="chat.m1">Hola Carla 👋 Soy ALMA, tu asistente de nutrición. Puedo resolver dudas de tu plan, proponerte recetas con lo que tienes en casa, recordarte el tratamiento o avisar a Laura. ¿En qué te ayudo?</div></div>
+        <div class="mrow self"><div class="msg um" data-i18n="chat.m2">¿Qué puedo cocinar con lo del ticket de hoy?</div></div>
+        <div class="mrow"><div class="msndr">ALMA</div><div class="msg am" data-i18n="chat.m3">Con tus 14 ingredientes te he preparado 3 recetas sin gluten ni lactosa y dentro de tus calorías. Las tienes en Cocina → Recetas 🍳</div></div>
+      </div>
+      <div class="csug">
+        <div class="cp" data-i18n="chat.sug1">Ver las recetas 🍳</div>
+        <div class="cp" data-i18n="chat.sug2">¿Tomé hoy el magnesio?</div>
+        <div class="cp" data-i18n="chat.sug3">Hablar con Laura</div>
+      </div>
+      <div class="cinbar"><input class="cinp" id="cinp" data-i18n-placeholder="chat.ph" placeholder="Escribe a ALMA…"><button class="csnd" onclick="sendMsg()">➤</button></div>
+    </div>
+
+    <!-- ===== PERFIL ===== -->
+    <div class="sc" id="s-perfil">
+      <div class="hdr"><div class="hd-top"><div><div class="hl" data-i18n="prof.kicker">MI CUENTA</div><div class="ht" data-i18n="prof.title">Perfil</div></div><div class="hi">⚙️</div></div></div>
+      <div class="pad">
+        <div class="prof-top"><div class="prof-av">C</div><div><div class="prof-nm">Carla Martín</div><div class="prof-sub" data-i18n="prof.sub">Paciente desde abril 2026</div></div></div>
+        <div class="slbl"><span data-i18n="prof.intol">Intolerancias y alergias</span></div>
+        <div class="crd">
+          <div class="intol"><span class="itag" data-i18n="prof.lactose">Lactosa ✕</span><span class="itag" data-i18n="prof.gluten">Gluten ✕</span><span class="itag" data-i18n="prof.nuts">Frutos secos ✕</span><button class="iadd" data-i18n="prof.add">+ Añadir</button></div>
+          <div style="font-size:11px;color:var(--mut);margin-top:10px;line-height:1.4;" data-i18n="prof.intol.note">Tu dieta, tus recetas y tu tratamiento se ajustan a estas restricciones.</div>
+        </div>
+        <div class="slbl"><span data-i18n="prof.objectives">Mis objetivos</span></div>
+        <div class="crd" style="padding:4px 13px;">
+          <div class="row"><span class="rk"><span class="re">🎯</span><span data-i18n="prof.goal.l">Objetivo</span></span><span class="rv2" data-i18n="prof.goal.v">Perder peso · −6 kg</span></div>
+          <div class="row"><span class="rk"><span class="re">⚖️</span><span data-i18n="prof.weight.l">Peso actual</span></span><span class="rv2">68,8 kg</span></div>
+          <div class="row"><span class="rk"><span class="re">🔥</span><span data-i18n="prof.kcal.l">Calorías diarias</span></span><span class="rv2">1.650 kcal</span></div>
+          <div class="row"><span class="rk"><span class="re">🏃</span><span data-i18n="prof.act.l">Nivel de actividad</span></span><span class="rv2" data-i18n="prof.act.v">Ligero</span></div>
+        </div>
+        <div class="slbl"><span data-i18n="prof.clinic">Mi clínica</span></div>
+        <div class="crd clinic"><div class="clinic-lg">🏥</div><div style="flex:1;"><div style="font-size:13.5px;font-weight:700;color:var(--ink);">Clínica Vital Nutrición</div><div style="font-size:11.5px;color:var(--mut);margin-top:1px;" data-i18n="prof.clinic.nutri">Laura Gómez · Nutricionista</div></div><span class="chev">›</span></div>
+        <div class="slbl"><span data-i18n="prof.settings">Ajustes</span></div>
+        <div class="crd" style="padding:4px 13px;">
+          <div class="row" onclick="openReminders()"><span class="rk"><span class="re">🔔</span><span data-i18n="prof.rem">Recordatorios y avisos</span></span><span class="chev">›</span></div>
+          <div class="row" onclick="go('progreso')"><span class="rk"><span class="re">📈</span><span data-i18n="prof.prog">Mi progreso</span></span><span class="chev">›</span></div>
+          <div class="row" onclick="go('plan');setPlanSub('tratamiento')"><span class="rk"><span class="re">💊</span><span data-i18n="prof.tx">Mi tratamiento y pedidos</span></span><span class="chev">›</span></div>
+          <div class="row"><span class="rk"><span class="re">📅</span><span data-i18n="prof.appt">Pedir cita</span></span><span class="chev">›</span></div>
+          <div class="row" onclick="toggleLang()"><span class="rk"><span class="re">🌐</span><span data-i18n="prof.lang">Idioma</span></span><span class="rv2"><span id="lang-label">Español</span> ›</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RECORDATORIOS ===== -->
+    <div class="sc" id="s-recordatorios">
+      <div class="hdr"><div class="hd-top"><div>
+        <div class="rd-back" style="opacity:.85;cursor:pointer;margin-bottom:8px;font-size:13px;" onclick="go('home')">‹ <span data-i18n="rd.home">Inicio</span></div>
+        <div class="hl" data-i18n="rem.kicker">NO TE PIERDAS NADA</div><div class="ht" data-i18n="rem.title">Recordatorios</div><div class="hs" data-i18n="rem.subtitle">Comidas, ejercicio y tratamiento, a su hora</div>
+      </div></div></div>
+      <div class="pad">
+        <div class="rem-intro">
+          <span class="ri-e">🔔</span>
+          <div><div class="ri-t" data-i18n="rem.intro.t">Tu plan, sin pensar</div><div class="ri-s" data-i18n="rem.intro.s">Te avisamos cuando toca. Comer 5 veces al día es fácil si la app te lo recuerda.</div></div>
+        </div>
+        <button class="try-btn" onclick="demoPush()">🔔 <span data-i18n="rem.try">Probar un aviso ahora</span></button>
+        <div id="rem-list"></div>
+        <div class="plan-foot" data-i18n="rem.foot" style="margin-top:8px;color:var(--mut);font-size:11px;text-align:center;line-height:1.5;">Los avisos llegan como notificación al móvil del paciente, aunque no tenga la app abierta.</div>
+      </div>
+    </div>
+
+    <!-- ===== CHECK-IN MATUTINO ===== -->
+    <div class="sc" id="s-checkin">
+      <div class="hdr"><div class="hd-top"><div>
+        <div class="rd-back" style="opacity:.85;cursor:pointer;margin-bottom:8px;font-size:13px;" onclick="go('home')">‹ <span data-i18n="rd.home">Inicio</span></div>
+        <div class="hl" data-i18n="ci.kicker">CHECK-IN DE AYER</div><div class="ht" data-i18n="ci.title">¿Cómo fue ayer?</div><div class="hs" data-i18n="ci.subtitle">Marca lo que cumpliste · tu nutricionista lo verá</div>
+      </div></div></div>
+      <div class="pad" id="ci-form">
+        <div class="banner"><span class="be">🌱</span><span class="bt" data-i18n="ci.intro">Empieza el día sabiendo cómo fue ayer. Te motiva y le da a <b>Laura</b> el registro para ajustar tu plan.</span></div>
+        <div id="ci-list"></div>
+        <div class="slbl" style="margin-top:8px;"><span data-i18n="ci.mood">¿Cómo te sentiste?</span></div>
+        <div class="moods" id="ci-moods">
+          <div class="mood" data-m="1" onclick="setMood(1)">😟</div>
+          <div class="mood" data-m="2" onclick="setMood(2)">😐</div>
+          <div class="mood on" data-m="3" onclick="setMood(3)">🙂</div>
+          <div class="mood" data-m="4" onclick="setMood(4)">😀</div>
+        </div>
+        <button class="save-btn" onclick="saveCheckin()" data-i18n="ci.save">Guardar mi día</button>
+      </div>
+      <div class="pad" id="ci-done" style="display:none;">
+        <div class="ci-result">
+          <div class="ci-ring">
+            <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--crd)" stroke-width="4"/><circle id="ci-ring-c" cx="18" cy="18" r="15" fill="none" stroke="var(--tl)" stroke-width="4" stroke-dasharray="0 94" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg>
+            <div class="cv"><div class="cn" id="ci-pct">0%</div><div class="cl" data-i18n="ci.adh">ayer</div></div>
+          </div>
+          <div class="streak">🔥 <span id="ci-streak">13</span> <span data-i18n="ci.streakl">días seguidos</span></div>
+          <div class="ci-msg" id="ci-msg">¡Buen trabajo!</div>
+          <div class="ci-sub" id="ci-sub" data-i18n="ci.saved">Registro guardado. Laura ya puede verlo en tu seguimiento.</div>
+          <div class="slbl" style="text-align:left;"><span data-i18n="ci.week">Tu semana</span></div>
+          <div class="week-strip" id="ci-week"></div>
+          <button class="save-btn" style="margin-top:14px;" onclick="go('home')" data-i18n="ci.gohome">Empezar el día 💪</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="push" id="push">
+    <div class="push-ic" id="push-ic">🥗</div>
+    <div class="push-b">
+      <div class="push-hd"><b data-i18n="push.app">PIA NUTRICIÓN · CLÍNICA VITAL</b><span data-i18n="push.now">ahora</span></div>
+      <div class="push-t" id="push-t">—</div>
+      <div class="push-m" id="push-m">—</div>
+    </div>
+  </div>
+
+  <nav class="bn">
+    <button class="nb on" data-sc="home" onclick="go('home')"><span class="ni">🏠</span><span data-i18n="nav.home">Inicio</span><span class="nd"></span></button>
+    <button class="nb" data-sc="plan" onclick="go('plan')"><span class="ni">📋</span><span data-i18n="nav.plan">Mi plan</span><span class="nd"></span></button>
+    <button class="nb" data-sc="cocina" onclick="go('cocina')"><span class="ni">🍳</span><span data-i18n="nav.cocina">Cocina</span><span class="nd"></span></button>
+    <button class="nb" data-sc="chat" onclick="go('chat')"><span class="ni">💬</span><span data-i18n="nav.chat">Chat</span><span class="nd"></span></button>
+    <button class="nb" data-sc="perfil" onclick="go('perfil')"><span class="ni">👤</span><span data-i18n="nav.profile">Perfil</span><span class="nd"></span></button>
+  </nav>
+
+</div>
+</div>
+
+<script>
+const CATS={prot:{icon:'🥩',cls:'ic-prot'},carb:{icon:'🍚',cls:'ic-carb'},verd:{icon:'🥦',cls:'ic-verd'},lact:{icon:'🧀',cls:'ic-lact'},otro:{icon:'🛒',cls:'ic-otro'}};
+let despensa=[
+  {n:{es:'Pechuga de pollo',en:'Chicken breast'},cat:'prot',qty:500,unit:'g'},
+  {n:{es:'Salmón fresco',en:'Fresh salmon'},cat:'prot',qty:300,unit:'g'},
+  {n:{es:'Huevos camperos',en:'Free-range eggs'},cat:'prot',qty:12,unit:'ud'},
+  {n:{es:'Gambas peladas',en:'Peeled prawns'},cat:'prot',qty:250,unit:'g'},
+  {n:{es:'Pavo en lonchas',en:'Sliced turkey'},cat:'prot',qty:150,unit:'g'},
+  {n:{es:'Tofu firme',en:'Firm tofu'},cat:'prot',qty:200,unit:'g'},
+  {n:{es:'Arroz basmati',en:'Basmati rice'},cat:'carb',qty:1,unit:'kg'},
+  {n:{es:'Quinoa',en:'Quinoa'},cat:'carb',qty:500,unit:'g'},
+  {n:{es:'Boniato',en:'Sweet potato'},cat:'carb',qty:600,unit:'g'},
+  {n:{es:'Espinacas frescas',en:'Fresh spinach'},cat:'verd',qty:200,unit:'g'},
+  {n:{es:'Brócoli',en:'Broccoli'},cat:'verd',qty:1,unit:'ud'},
+  {n:{es:'Tomate pera',en:'Plum tomato'},cat:'verd',qty:4,unit:'ud'},
+  {n:{es:'Yogur de coco',en:'Coconut yogurt'},cat:'lact',qty:4,unit:'ud'},
+  {n:{es:'Aguacate',en:'Avocado'},cat:'verd',qty:2,unit:'ud'}
+];
+const TICKET_ADD=[
+  {n:{es:'Lubina fresca',en:'Sea bass'},cat:'prot',qty:2,unit:'ud'},
+  {n:{es:'Garbanzos cocidos',en:'Cooked chickpeas'},cat:'carb',qty:400,unit:'g'},
+  {n:{es:'Calabacín',en:'Zucchini'},cat:'verd',qty:3,unit:'ud'},
+  {n:{es:'Pimiento rojo',en:'Red pepper'},cat:'verd',qty:2,unit:'ud'},
+  {n:{es:'Pan rallado sin gluten',en:'Gluten-free breadcrumbs'},cat:'carb',qty:200,unit:'g'},
+  {n:{es:'Limón',en:'Lemon'},cat:'otro',qty:4,unit:'ud'}
+];
+const RECIPES=[
+  {t:{es:'Arroz basmati con pollo crujiente y espinacas',en:'Basmati rice with crispy chicken & spinach'},d:{es:'Plato completo: proteína magra y carbohidratos de calidad, dentro de tus calorías.',en:'Complete dish: lean protein and quality carbs, within your calories.'},min:30,dif:{es:'Fácil',en:'Easy'},kcal:620,p:52,c:65,g:12,tags:['nolactose','nogluten'],
+   have:[{es:'Pechuga de pollo',en:'Chicken breast'},{es:'Arroz basmati',en:'Basmati rice'},{es:'Espinacas frescas',en:'Fresh spinach'},{es:'Tomate pera',en:'Plum tomato'},{es:'Pan rallado sin gluten',en:'GF breadcrumbs'}],
+   miss:[{es:'Aceite de oliva',en:'Olive oil'},{es:'Ajo',en:'Garlic'},{es:'Sal y pimienta',en:'Salt & pepper'}],
+   steps:{es:['Cuece 90 g de arroz basmati en agua con sal durante 12 minutos y reserva.','Reboza los filetes de pollo con pan rallado sin gluten, sal y pimienta.','Cocina el pollo en sartén antiadherente con un chorrito de aceite a fuego medio-alto, 4 min por cada lado.','Saltea las espinacas con un diente de ajo laminado 2 minutos a fuego vivo.','Corta el tomate pera en dados y añádelo crudo como base.','Sirve el arroz, el pollo encima y las espinacas con tomate al lado.'],en:['Cook 90 g basmati rice in salted water for 12 min and set aside.','Coat the chicken fillets with GF breadcrumbs, salt and pepper.','Cook the chicken in a non-stick pan with a drizzle of oil over medium-high heat, 4 min per side.','Sauté the spinach with a sliced garlic clove for 2 min over high heat.','Dice the tomato and add it raw as a base.','Plate the rice, chicken on top and spinach with tomato on the side.']}},
+  {t:{es:'Salmón con arroz y gambas al ajillo',en:'Salmon with rice & garlic prawns'},d:{es:'Mar y montaña rico en omega-3 que apoya la recuperación. Sin lactosa ni gluten.',en:'Surf-and-turf rich in omega-3 to support recovery. Lactose & gluten free.'},min:20,dif:{es:'Fácil',en:'Easy'},kcal:580,p:55,c:55,g:14,tags:['nolactose','nogluten','omega'],
+   have:[{es:'Salmón fresco',en:'Fresh salmon'},{es:'Arroz basmati',en:'Basmati rice'},{es:'Gambas peladas',en:'Peeled prawns'}],
+   miss:[{es:'Aceite de oliva',en:'Olive oil'},{es:'Ajo',en:'Garlic'},{es:'Perejil',en:'Parsley'}],
+   steps:{es:['Cuece el arroz basmati 12 minutos y reserva.','Marca el salmón en la sartén 3 minutos por cada lado a fuego medio.','En otra sartén, saltea las gambas con ajo laminado y un poco de aceite 2 minutos.','Emplata el arroz con el salmón y las gambas al ajillo por encima.','Termina con perejil picado.'],en:['Cook the basmati rice for 12 min and set aside.','Sear the salmon 3 min per side over medium heat.','In another pan, sauté the prawns with sliced garlic and a little oil for 2 min.','Plate the rice with salmon and garlic prawns on top.','Finish with chopped parsley.']}},
+  {t:{es:'Tortilla de espinacas con pavo',en:'Spinach & turkey omelette'},d:{es:'Cena ligera y proteica, lista en 10 minutos. Sin lactosa ni gluten.',en:'Light, high-protein dinner ready in 10 minutes. Lactose & gluten free.'},min:10,dif:{es:'Muy fácil',en:'Very easy'},kcal:340,p:34,c:8,g:18,tags:['nolactose','nogluten','highprot'],
+   have:[{es:'Huevos camperos',en:'Free-range eggs'},{es:'Espinacas frescas',en:'Fresh spinach'},{es:'Pavo en lonchas',en:'Sliced turkey'}],
+   miss:[{es:'Aceite de oliva',en:'Olive oil'},{es:'Sal',en:'Salt'}],
+   steps:{es:['Bate 3 huevos con una pizca de sal.','Saltea las espinacas y el pavo troceado 2 minutos.','Añade el huevo batido y cuaja la tortilla a fuego medio 2-3 minutos por cada lado.','Sirve enseguida, sola o con una rebanada de pan sin gluten.'],en:['Beat 3 eggs with a pinch of salt.','Sauté the spinach and chopped turkey for 2 min.','Add the beaten egg and set the omelette over medium heat, 2-3 min per side.','Serve right away, on its own or with a slice of gluten-free bread.']}}
+];
+let exercises=[
+  {n:{es:'Sentadilla con peso corporal',en:'Bodyweight squat'},d:{es:'3 series × 12 repeticiones',en:'3 sets × 12 reps'},done:false},
+  {n:{es:'Zancadas alternas',en:'Alternating lunges'},d:{es:'3 series × 10 por pierna',en:'3 sets × 10 per leg'},done:false},
+  {n:{es:'Puente de glúteo',en:'Glute bridge'},d:{es:'3 series × 15 repeticiones',en:'3 sets × 15 reps'},done:false},
+  {n:{es:'Plancha abdominal',en:'Plank'},d:{es:'3 series × 30 segundos',en:'3 sets × 30 seconds'},done:false},
+  {n:{es:'Caminar a paso ligero',en:'Brisk walk'},d:{es:'20 minutos · objetivo 6.000 pasos',en:'20 minutes · 6,000 steps goal'},done:false}
+];
+let meds=[
+  {n:{es:'Probiótico',en:'Probiotic'},w:{es:'1 sobre · en ayunas',en:'1 sachet · fasting'},icon:'🦠',done:true},
+  {n:{es:'Omega-3',en:'Omega-3'},w:{es:'1 cápsula · desayuno',en:'1 capsule · breakfast'},icon:'🐟',done:true},
+  {n:{es:'Vitamina D3',en:'Vitamin D3'},w:{es:'1 cápsula · comida',en:'1 capsule · lunch'},icon:'☀️',done:false},
+  {n:{es:'Magnesio',en:'Magnesium'},w:{es:'1 cápsula · cena',en:'1 capsule · dinner'},icon:'🌙',done:false}
+];
+const STORE=[
+  {n:{es:'Omega-3 Premium',en:'Omega-3 Premium'},d:{es:'60 cápsulas · 2 meses',en:'60 capsules · 2 months'},price:'29,90 €',icon:'🐟'},
+  {n:{es:'Magnesio + Colágeno',en:'Magnesium + Collagen'},d:{es:'30 sobres · sin lactosa',en:'30 sachets · lactose-free'},price:'24,90 €',icon:'💪'},
+  {n:{es:'Multivitamínico diario',en:'Daily multivitamin'},d:{es:'30 cápsulas · sin gluten',en:'30 capsules · gluten-free'},price:'19,90 €',icon:'🟡'}
+];
+
+const I18N={
+  es:{
+    'tag.uppercase':'PORTAL DEL PACIENTE','plan.status':'Plan activo · Clínica Vital',
+    'home.kicker':'MARTES · BUENAS NOCHES','home.greet':'Hola','home.subtitle':'Vas por buen camino. Sigamos hoy.',
+    'home.rem.t':'Avisos activados','home.rem.s':'Próximo: Comida · 14:00',
+    'home.morning.t':'Buenos días, Carla','home.morning.s':'¿Cómo fue ayer? Repásalo en 20 segundos','ci.kicker':'CHECK-IN DE AYER','ci.title':'¿Cómo fue ayer?','ci.subtitle':'Marca lo que cumpliste · tu nutricionista lo verá','ci.intro':'Empieza el día sabiendo cómo fue ayer. Te motiva y le da a Laura el registro para ajustar tu plan.','ci.mood':'¿Cómo te sentiste?','ci.save':'Guardar mi día','ci.adh':'ayer','ci.streakl':'días seguidos','ci.saved':'Registro guardado. Laura ya puede verlo en tu seguimiento.','ci.week':'Tu semana','ci.gohome':'Empezar el día 💪','ci.msg.great':'¡Día redondo! Así se construye','ci.msg.good':'¡Bien! Hoy a por un poco más','ci.msg.up':'Cada día cuenta. Hoy lo retomas',
+    'rem.kicker':'NO TE PIERDAS NADA','rem.title':'Recordatorios','rem.subtitle':'Comidas, ejercicio y tratamiento, a su hora','rem.intro.t':'Tu plan, sin pensar','rem.intro.s':'Te avisamos cuando toca. Comer 5 veces al día es fácil si la app te lo recuerda.','rem.try':'Probar un aviso ahora','rem.foot':'Los avisos llegan como notificación al móvil del paciente, aunque no tenga la app abierta.',
+    'rem.g.comidas':'Comidas','rem.g.ejercicio':'Ejercicio','rem.g.tratamiento':'Tratamiento','rem.g.agua':'Hidratación',
+    'push.app':'PIA NUTRICIÓN · CLÍNICA VITAL','push.now':'ahora','push.title.comidas':'🍽 Es la hora de comer','push.title.ejercicio':'🏃 Toca moverse','push.title.tratamiento':'💊 Tu toma de ahora','push.title.agua':'💧 Bebe agua','prof.rem':'Recordatorios y avisos',
+    'home.section.day':'Tu día de hoy','home.seeplan':'Ver plan',
+    'td.diet':'Dieta','td.diet.m':'Comida 14:00','td.ex':'Ejercicio','td.tx':'Tratamiento','td.tx.m':'tomas',
+    'home.kitchen.k':'Tu cocina hoy','home.kitchen.h':'ingredientes en tu despensa','home.kitchen.c1':'Proteína · 6','home.kitchen.c2':'Carbohidrato · 3','home.kitchen.c3':'Verdura · 3',
+    'home.section.today':'Hoy','home.ring.kcal':'de 1.650 kcal','home.ring.water':'de 2 L agua','home.ring.adh':'adherencia',
+    'home.section.quick':'Accesos rápidos','home.qa.ticket':'Subir ticket','home.qa.cook':'¿Qué cocino hoy?','home.qa.tx':'Mi tratamiento','home.qa.prog':'Mi progreso',
+    'home.tip':'Consejo de Laura, tu nutricionista: recuerda beber un vaso de agua antes de cada comida. Te ayuda con la saciedad.',
+    'plan.kicker':'PROGRAMA PERSONALIZADO','plan.title':'Mi plan','plan.subtitle':'Prescrito por Laura · Clínica Vital',
+    'plan.seg.dieta':'Dieta','plan.seg.ex':'Ejercicio','plan.seg.tx':'Tratamiento',
+    'plan.filtered':'Tu plan está filtrado automáticamente: sin lactosa y sin gluten. Todos los platos respetan tus intolerancias.',
+    'plan.breakfast':'Desayuno','plan.lunch':'Comida','plan.snack':'Merienda','plan.dinner':'Cena',
+    'plan.b.dish':'Tostada de pan sin gluten con aguacate y huevo poché','plan.b.macros':'340 kcal · 18g proteína · 12g grasa',
+    'plan.l.dish':'Bowl de quinoa, pollo a la plancha y aguacate','plan.l.macros':'520 kcal · 38g proteína · verduras de temporada',
+    'plan.s.dish':'Yogur de coco con frutos rojos','plan.s.macros':'150 kcal · 6g proteína · antioxidantes',
+    'plan.d.dish':'Salmón al horno con brócoli y boniato','plan.d.macros':'410 kcal · 32g proteína · omega-3',
+    'plan.cook.cta':'🍳 ¿Cocinar con lo que tienes en casa? Ve a Cocina →',
+    'tag.nolactose':'SIN LACTOSA','tag.nogluten':'SIN GLUTEN','tag.highprot':'RICO EN PROTEÍNA','tag.omega':'OMEGA-3',
+    'day.lun':'Lun','day.mar':'Mar','day.mie':'Mié','day.jue':'Jue','day.vie':'Vie','day.sab':'Sáb','day.dom':'Dom',
+    'ex.routine':'Rutina de hoy · Tren inferior','ex.routine.m':'Fuerza · 25 min · nivel adaptado a ti','ex.note':'Adaptada a tu objetivo (perder grasa) y a tu nivel de actividad. Sin material, en casa.','ex.done':'Marcar rutina completada','ex.toast':'¡Rutina completada! 🏋️',
+    'tx.note':'Pauta recomendada por Laura. Tu tratamiento y complementos para acompañar tu plan.','tx.today':'Tomas de hoy',
+    'tx.refill.k':'⚠️ Te queda poco','tx.refill.n':'Tu Omega-3 se acaba en 5 días. Repón desde tu clínica y recíbelo en casa.','tx.refill.btn':'Reponer · 29,90 €',
+    'tx.store':'Recomendado para ti','tx.store.by':'Tienda de Clínica Vital','tx.store.note':'Productos validados por tu nutricionista. Tu clínica gestiona el envío.','tx.add':'Añadir',
+    'cocina.kicker':'TICKET · DESPENSA · RECETAS','cocina.title':'Cocina','cocina.subtitle':'Cocina con lo que tienes, sin salirte de tu plan','cocina.seg.despensa':'Despensa','cocina.seg.recetas':'Recetas',
+    'desp.ticket.t':'Subir ticket de compra','desp.ticket.m':'Foto del ticket → tu despensa se actualiza sola','desp.search':'Buscar en la despensa…',
+    'cat.todos':'Todos','cat.prot':'Proteína','cat.carb':'Carbohidrato','cat.verd':'Verdura','cat.lact':'Lácteo','cat.otro':'Otros',
+    'rec.gen.t':'Generar 3 recetas para hoy','rec.gen.m':'ingredientes · tu objetivo · sin lactosa/gluten','rec.aligned':'Alineado con tu plan de Laura. ALMA solo te propone recetas que encajan en tus calorías y respetan tus intolerancias.','rec.loading':'ALMA está buscando recetas que encajen contigo…',
+    'rd.back':'Recetas','rd.home':'Inicio','rd.use':'Usa de tu despensa','rd.miss':'Te falta','rd.steps':'Pasos','rd.cook':'Marcar como cocinada',
+    'scan.t':'Encuadra tu ticket de compra','scan.s':'Haz una foto del ticket y ALMA reconocerá los productos para añadirlos a tu despensa.','scan.btn':'📸 Analizar ticket','scan.reading':'Leyendo tu ticket…','scan.reading.s':'ALMA está reconociendo los productos de tu compra.',
+    'toast.added':'Despensa actualizada · +6 ingredientes','toast.cooked':'¡Receta marcada como cocinada! 🍽','toast.generated':'3 recetas listas para ti','toast.refill':'Pedido enviado a tu clínica 📦','toast.store':'Añadido · tu clínica gestiona el envío',
+    'prog.kicker':'TU EVOLUCIÓN','prog.title':'Mi progreso','prog.subtitle':'8 semanas contigo, Carla','prog.lost':'peso perdido','prog.goal':'Objetivo: −6 kg · vas al 70%','prog.weekly':'Peso por semana (kg)','prog.adh':'Adherencia media','prog.streak':'Días seguidos 🔥','prog.workouts':'Rutinas hechas 🏋️','prog.cooked':'Recetas cocinadas 🍳','prog.note':'¡Buen trabajo! Dieta, ejercicio y tratamiento al día están disparando tu adherencia. Laura lo verá en tu próxima revisión.',
+    'chat.online':'Asistente de nutrición · En línea',
+    'chat.m1':'Hola Carla 👋 Soy ALMA, tu asistente de nutrición. Puedo resolver dudas de tu plan, proponerte recetas con lo que tienes en casa, recordarte el tratamiento o avisar a Laura. ¿En qué te ayudo?',
+    'chat.m2':'¿Qué puedo cocinar con lo del ticket de hoy?','chat.m3':'Con tus 14 ingredientes te he preparado 3 recetas sin gluten ni lactosa y dentro de tus calorías. Las tienes en Cocina → Recetas 🍳',
+    'chat.sug1':'Ver las recetas 🍳','chat.sug2':'¿Tomé hoy el magnesio?','chat.sug3':'Hablar con Laura','chat.ph':'Escribe a ALMA…','chat.reply':'¡Hecho! Lo tienes en tu app. Cualquier otra duda, aquí estoy 🌿',
+    'prof.kicker':'MI CUENTA','prof.title':'Perfil','prof.sub':'Paciente desde abril 2026','prof.intol':'Intolerancias y alergias','prof.lactose':'Lactosa ✕','prof.gluten':'Gluten ✕','prof.nuts':'Frutos secos ✕','prof.add':'+ Añadir','prof.intol.note':'Tu dieta, tus recetas y tu tratamiento se ajustan a estas restricciones.',
+    'prof.objectives':'Mis objetivos','prof.goal.l':'Objetivo','prof.goal.v':'Perder peso · −6 kg','prof.weight.l':'Peso actual','prof.kcal.l':'Calorías diarias','prof.act.l':'Nivel de actividad','prof.act.v':'Ligero',
+    'prof.clinic':'Mi clínica','prof.clinic.nutri':'Laura Gómez · Nutricionista','prof.settings':'Ajustes','prof.prog':'Mi progreso','prof.tx':'Mi tratamiento y pedidos','prof.appt':'Pedir cita','prof.lang':'Idioma',
+    'nav.home':'Inicio','nav.plan':'Mi plan','nav.cocina':'Cocina','nav.chat':'Chat','nav.profile':'Perfil'
+  },
+  en:{
+    'tag.uppercase':'PATIENT PORTAL','plan.status':'Active plan · Vital Clinic',
+    'home.kicker':'TUESDAY · GOOD EVENING','home.greet':'Hi','home.subtitle':'You\'re on track. Let\'s keep going.',
+    'home.rem.t':'Reminders on','home.rem.s':'Next: Lunch · 2:00 PM',
+    'home.morning.t':'Good morning, Carla','home.morning.s':'How did yesterday go? Review in 20 seconds','ci.kicker':'YESTERDAY CHECK-IN','ci.title':'How did yesterday go?','ci.subtitle':'Tick what you did · your nutritionist will see it','ci.intro':'Start the day knowing how yesterday went. It keeps you motivated and gives Laura the record to adjust your plan.','ci.mood':'How did you feel?','ci.save':'Save my day','ci.adh':'yesterday','ci.streakl':'day streak','ci.saved':'Saved. Laura can now see it in your follow-up.','ci.week':'Your week','ci.gohome':'Start the day 💪','ci.msg.great':'Perfect day! That is how it is built','ci.msg.good':'Nice! Aim for a bit more today','ci.msg.up':'Every day counts. Pick it back up today',
+    'rem.kicker':'NEVER MISS A THING','rem.title':'Reminders','rem.subtitle':'Meals, exercise and treatment, on time','rem.intro.t':'Your plan, on autopilot','rem.intro.s':'We nudge you when it\'s time. Eating 5 times a day is easy if the app reminds you.','rem.try':'Try a reminder now','rem.foot':'Reminders arrive as a push on the patient\'s phone, even when the app is closed.',
+    'rem.g.comidas':'Meals','rem.g.ejercicio':'Exercise','rem.g.tratamiento':'Treatment','rem.g.agua':'Hydration',
+    'push.app':'PIA NUTRITION · VITAL CLINIC','push.now':'now','push.title.comidas':'🍽 Time to eat','push.title.ejercicio':'🏃 Time to move','push.title.tratamiento':'💊 Your dose now','push.title.agua':'💧 Drink water','prof.rem':'Reminders & alerts',
+    'home.section.day':'Your day today','home.seeplan':'View plan',
+    'td.diet':'Diet','td.diet.m':'Lunch 2 PM','td.ex':'Exercise','td.tx':'Treatment','td.tx.m':'doses',
+    'home.kitchen.k':'Your kitchen today','home.kitchen.h':'ingredients in your pantry','home.kitchen.c1':'Protein · 6','home.kitchen.c2':'Carbs · 3','home.kitchen.c3':'Veggies · 3',
+    'home.section.today':'Today','home.ring.kcal':'of 1,650 kcal','home.ring.water':'of 2 L water','home.ring.adh':'adherence',
+    'home.section.quick':'Quick access','home.qa.ticket':'Upload receipt','home.qa.cook':'What do I cook?','home.qa.tx':'My treatment','home.qa.prog':'My progress',
+    'home.tip':'Tip from Laura, your nutritionist: remember to drink a glass of water before each meal. It helps with satiety.',
+    'plan.kicker':'PERSONALIZED PROGRAM','plan.title':'My plan','plan.subtitle':'Prescribed by Laura · Vital Clinic',
+    'plan.seg.dieta':'Diet','plan.seg.ex':'Exercise','plan.seg.tx':'Treatment',
+    'plan.filtered':'Your plan is auto-filtered: lactose-free and gluten-free. Every dish respects your intolerances.',
+    'plan.breakfast':'Breakfast','plan.lunch':'Lunch','plan.snack':'Snack','plan.dinner':'Dinner',
+    'plan.b.dish':'Gluten-free toast with avocado and poached egg','plan.b.macros':'340 kcal · 18g protein · 12g fat',
+    'plan.l.dish':'Quinoa bowl with grilled chicken and avocado','plan.l.macros':'520 kcal · 38g protein · seasonal veggies',
+    'plan.s.dish':'Coconut yogurt with berries','plan.s.macros':'150 kcal · 6g protein · antioxidants',
+    'plan.d.dish':'Baked salmon with broccoli and sweet potato','plan.d.macros':'410 kcal · 32g protein · omega-3',
+    'plan.cook.cta':'🍳 Cook with what you have at home? Go to Kitchen →',
+    'tag.nolactose':'LACTOSE-FREE','tag.nogluten':'GLUTEN-FREE','tag.highprot':'HIGH PROTEIN','tag.omega':'OMEGA-3',
+    'day.lun':'Mon','day.mar':'Tue','day.mie':'Wed','day.jue':'Thu','day.vie':'Fri','day.sab':'Sat','day.dom':'Sun',
+    'ex.routine':'Today\'s routine · Lower body','ex.routine.m':'Strength · 25 min · level adapted to you','ex.note':'Adapted to your goal (lose fat) and your activity level. No equipment, at home.','ex.done':'Mark routine complete','ex.toast':'Routine complete! 🏋️',
+    'tx.note':'Plan recommended by Laura. Your treatment and supplements to support your plan.','tx.today':'Today\'s doses',
+    'tx.refill.k':'⚠️ Running low','tx.refill.n':'Your Omega-3 runs out in 5 days. Refill from your clinic and get it at home.','tx.refill.btn':'Refill · €29.90',
+    'tx.store':'Recommended for you','tx.store.by':'Vital Clinic store','tx.store.note':'Products validated by your nutritionist. Your clinic handles shipping.','tx.add':'Add',
+    'cocina.kicker':'RECEIPT · PANTRY · RECIPES','cocina.title':'Kitchen','cocina.subtitle':'Cook with what you have, without leaving your plan','cocina.seg.despensa':'Pantry','cocina.seg.recetas':'Recipes',
+    'desp.ticket.t':'Upload shopping receipt','desp.ticket.m':'Photo of the receipt → your pantry updates itself','desp.search':'Search your pantry…',
+    'cat.todos':'All','cat.prot':'Protein','cat.carb':'Carbs','cat.verd':'Veggies','cat.lact':'Dairy','cat.otro':'Other',
+    'rec.gen.t':'Generate 3 recipes for today','rec.gen.m':'ingredients · your goal · lactose/gluten-free','rec.aligned':'Aligned with Laura\'s plan. ALMA only suggests recipes that fit your calories and respect your intolerances.','rec.loading':'ALMA is finding recipes that fit you…',
+    'rd.back':'Recipes','rd.home':'Home','rd.use':'From your pantry','rd.miss':'You\'re missing','rd.steps':'Steps','rd.cook':'Mark as cooked',
+    'scan.t':'Frame your shopping receipt','scan.s':'Take a photo of the receipt and ALMA will recognize the products to add them to your pantry.','scan.btn':'📸 Scan receipt','scan.reading':'Reading your receipt…','scan.reading.s':'ALMA is recognizing the products from your shop.',
+    'toast.added':'Pantry updated · +6 ingredients','toast.cooked':'Recipe marked as cooked! 🍽','toast.generated':'3 recipes ready for you','toast.refill':'Order sent to your clinic 📦','toast.store':'Added · your clinic handles shipping',
+    'prog.kicker':'YOUR JOURNEY','prog.title':'My progress','prog.subtitle':'8 weeks together, Carla','prog.lost':'weight lost','prog.goal':'Goal: −6 kg · 70% there','prog.weekly':'Weight per week (kg)','prog.adh':'Avg. adherence','prog.streak':'Day streak 🔥','prog.workouts':'Workouts done 🏋️','prog.cooked':'Recipes cooked 🍳','prog.note':'Great job! Diet, exercise and treatment on track are boosting your adherence. Laura will see it at your next review.',
+    'chat.online':'Nutrition assistant · Online',
+    'chat.m1':'Hi Carla 👋 I\'m ALMA, your nutrition assistant. I can answer questions about your plan, suggest recipes with what you have, remind you of your treatment or notify Laura. How can I help?',
+    'chat.m2':'What can I cook with today\'s receipt?','chat.m3':'With your 14 ingredients I\'ve prepared 3 gluten- and lactose-free recipes within your calories. You\'ll find them under Kitchen → Recipes 🍳',
+    'chat.sug1':'See the recipes 🍳','chat.sug2':'Did I take magnesium today?','chat.sug3':'Talk to Laura','chat.ph':'Message ALMA…','chat.reply':'Done! It\'s in your app. Any other question, I\'m here 🌿',
+    'prof.kicker':'MY ACCOUNT','prof.title':'Profile','prof.sub':'Patient since April 2026','prof.intol':'Intolerances & allergies','prof.lactose':'Lactose ✕','prof.gluten':'Gluten ✕','prof.nuts':'Nuts ✕','prof.add':'+ Add','prof.intol.note':'Your diet, recipes and treatment adjust to these restrictions.',
+    'prof.objectives':'My goals','prof.goal.l':'Goal','prof.goal.v':'Lose weight · −6 kg','prof.weight.l':'Current weight','prof.kcal.l':'Daily calories','prof.act.l':'Activity level','prof.act.v':'Light',
+    'prof.clinic':'My clinic','prof.clinic.nutri':'Laura Gómez · Nutritionist','prof.settings':'Settings','prof.prog':'My progress','prof.tx':'My treatment & orders','prof.appt':'Book appointment','prof.lang':'Language',
+    'nav.home':'Home','nav.plan':'My plan','nav.cocina':'Kitchen','nav.chat':'Chat','nav.profile':'Profile'
+  }
+};
+
+let currentLang=(function(){try{const s=localStorage.getItem('piaitic-lang');if(s)return s;}catch(e){}const b=(navigator.language||'es').slice(0,2);return b==='en'?'en':'es';})();
+function t(k){return (I18N[currentLang]&&I18N[currentLang][k])||k;}
+function L(o){return (o&&o[currentLang])||o.es||'';}
+function applyLang(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.getAttribute('data-i18n'));});
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{el.setAttribute('placeholder',t(el.getAttribute('data-i18n-placeholder')));});
+  document.documentElement.lang=currentLang;
+  const btn=document.getElementById('lang-btn'); if(btn) btn.textContent=currentLang==='es'?'🌐 EN':'🌐 ES';
+  const ll=document.getElementById('lang-label'); if(ll) ll.textContent=currentLang==='es'?'Español':'English';
+  renderCats();renderDespensa();renderRecetas();renderEx();renderTx();renderStore();renderReminders();renderCheckin();
+}
+function toggleLang(){currentLang=currentLang==='es'?'en':'es';try{localStorage.setItem('piaitic-lang',currentLang);}catch(e){}applyLang();}
+
+function go(id){
+  document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));
+  const tg=document.getElementById('s-'+id); if(tg){tg.classList.add('on');tg.scrollTop=0;}
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  let navId=id; if(id==='receta'||id==='scan')navId='cocina'; if(id==='progreso')navId='perfil';
+  const nb=document.querySelector('.nb[data-sc="'+navId+'"]'); if(nb) nb.classList.add('on');
+}
+function setSub(s){
+  document.getElementById('seg-despensa').classList.toggle('on',s==='despensa');
+  document.getElementById('seg-recetas').classList.toggle('on',s==='recetas');
+  document.getElementById('sub-despensa').classList.toggle('on',s==='despensa');
+  document.getElementById('sub-recetas').classList.toggle('on',s==='recetas');
+}
+function setPlanSub(s){
+  ['dieta','ejercicio','tratamiento'].forEach(x=>{
+    document.getElementById('pseg-'+(x==='ejercicio'?'ejercicio':x==='tratamiento'?'tratamiento':'dieta')).classList.toggle('on',x===s);
+    document.getElementById('psub-'+x).classList.toggle('on',x===s);
+  });
+}
+
+let toastTimer;
+function toast(key){const el=document.getElementById('toast');el.textContent=t(key);el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);}
+
+/* despensa */
+let activeCat='todos';
+function renderCats(){const box=document.getElementById('catchips');if(!box)return;const cats=['todos','prot','carb','verd','lact','otro'];box.innerHTML=cats.map(c=>{const n=c==='todos'?despensa.length:despensa.filter(i=>i.cat===c).length;return `<div class="catc ${activeCat===c?'on':''}" onclick="activeCat='${c}';renderCats();renderDespensa()">${t('cat.'+c)} · ${n}</div>`;}).join('');}
+function renderDespensa(q){const box=document.getElementById('despensa-list');if(!box)return;q=(q||'').toLowerCase();const items=despensa.filter(i=>(activeCat==='todos'||i.cat===activeCat)&&L(i.n).toLowerCase().includes(q));box.innerHTML=items.map(i=>{const cat=CATS[i.cat];return `<div class="ingr"><div class="ingr-ic ${cat.cls}">${cat.icon}</div><div><div class="ingr-n">${L(i.n)}</div><div class="ingr-c">${t('cat.'+i.cat)}</div></div><div class="qtyc"><div class="qb">−</div><div class="qv">${i.qty} ${i.unit}</div><div class="qb">+</div></div></div>`;}).join('')||`<div style="text-align:center;color:var(--mut);font-size:13px;padding:20px;">—</div>`;}
+function updCounts(){document.getElementById('k-count').textContent=despensa.length;document.getElementById('gen-count').textContent=despensa.length;}
+
+/* scan */
+function openScan(){go('scan');resetScan();}
+function resetScan(){document.getElementById('scan-box').classList.remove('scanning');document.getElementById('scan-emoji').textContent='🧾';document.getElementById('scan-t').textContent=t('scan.t');document.getElementById('scan-s').textContent=t('scan.s');const b=document.getElementById('scan-btn');b.textContent=t('scan.btn');b.style.display='';}
+function doScan(){document.getElementById('scan-box').classList.add('scanning');document.getElementById('scan-t').textContent=t('scan.reading');document.getElementById('scan-s').textContent=t('scan.reading.s');document.getElementById('scan-btn').style.display='none';setTimeout(()=>{TICKET_ADD.forEach(it=>{if(!despensa.find(d=>d.n.es===it.n.es))despensa.push(it);});updCounts();activeCat='todos';go('cocina');setSub('despensa');renderCats();renderDespensa();toast('toast.added');},1600);}
+
+/* recetas */
+let recetasShown=false;
+function generarRecetas(){const box=document.getElementById('recetas-list');box.innerHTML=`<div class="loadnote">${t('rec.loading')}</div><div class="skel"></div><div class="skel"></div><div class="skel"></div>`;recetasShown=false;setTimeout(()=>{recetasShown=true;renderRecetas();toast('toast.generated');},1400);}
+function macroBar(r){const tot=r.p+r.c+r.g;return `<div class="macrobar"><div class="mp" style="width:${r.p/tot*100}%"></div><div class="mc" style="width:${r.c/tot*100}%"></div><div class="mg" style="width:${r.g/tot*100}%"></div></div><div class="macroleg"><span class="ml"><span class="mldot" style="background:#E47B7B"></span>P ${r.p}g</span><span class="ml"><span class="mldot" style="background:var(--gd)"></span>C ${r.c}g</span><span class="ml"><span class="mldot" style="background:var(--tl2)"></span>G ${r.g}g</span></div>`;}
+function renderRecetas(){const box=document.getElementById('recetas-list');if(!box||!recetasShown)return;box.innerHTML=RECIPES.map((r,i)=>`<div class="rcard" onclick="openReceta(${i})"><div class="rcard-n">${L(r.t)}</div><div class="rcard-d">${L(r.d)}</div><div class="rmeta"><span class="rm">⏱ ${r.min} min</span><span class="rm">📊 ${L(r.dif)}</span><span class="rm">🔥 ${r.kcal} kcal</span></div>${macroBar(r)}<div class="rtags">${r.tags.map(tag=>`<span class="tg ok">${t('tag.'+tag)}</span>`).join('')}</div></div>`).join('');}
+function openReceta(i){const r=RECIPES[i];document.getElementById('rd-title').textContent=L(r.t);document.getElementById('rd-desc').textContent=L(r.d);document.getElementById('rd-meta').innerHTML=`<span class="rm" style="background:rgba(255,255,255,.18);color:#fff">⏱ ${r.min} min</span><span class="rm" style="background:rgba(255,255,255,.18);color:#fff">📊 ${L(r.dif)}</span><span class="rm" style="background:rgba(255,255,255,.18);color:#fff">🔥 ${r.kcal} kcal</span>`;document.getElementById('rd-tags').innerHTML=r.tags.map(tag=>`<span class="tg ok">${t('tag.'+tag)}</span>`).join('');const tot=r.p+r.c+r.g;document.getElementById('rd-macrobar').innerHTML=`<div class="mp" style="width:${r.p/tot*100}%"></div><div class="mc" style="width:${r.c/tot*100}%"></div><div class="mg" style="width:${r.g/tot*100}%"></div>`;document.getElementById('rd-macroleg').innerHTML=`<span class="ml"><span class="mldot" style="background:#E47B7B"></span>P ${r.p}g</span><span class="ml"><span class="mldot" style="background:var(--gd)"></span>C ${r.c}g</span><span class="ml"><span class="mldot" style="background:var(--tl2)"></span>G ${r.g}g</span>`;document.getElementById('rd-have').innerHTML=r.have.map(h=>`<span class="uc have">✓ ${L(h)}</span>`).join('');document.getElementById('rd-miss').innerHTML=r.miss.map(m=>`<span class="uc miss">+ ${L(m)}</span>`).join('');document.getElementById('rd-steps').innerHTML=r.steps[currentLang].map((s,n)=>`<div class="step"><div class="step-n">${n+1}</div><div class="step-t">${s}</div></div>`).join('');go('receta');}
+function markCooked(){toast('toast.cooked');setTimeout(()=>{go('cocina');setSub('recetas');},600);}
+
+/* ejercicio */
+function renderEx(){const box=document.getElementById('ex-list');if(!box)return;box.innerHTML=exercises.map((e,i)=>`<div class="exo ${e.done?'done':''}" onclick="toggleEx(${i})"><div class="exck">${e.done?'✓':''}</div><div><div class="exn">${L(e.n)}</div><div class="exd">${L(e.d)}</div></div><div class="expl">▶</div></div>`).join('');const done=exercises.filter(e=>e.done).length;document.getElementById('ex-count').textContent=done;document.getElementById('home-ex').textContent=done+'/'+exercises.length;}
+function toggleEx(i){exercises[i].done=!exercises[i].done;renderEx();}
+function completeEx(){exercises.forEach(e=>e.done=true);renderEx();toast('ex.toast');}
+
+/* tratamiento */
+function renderTx(){const box=document.getElementById('tx-list');if(!box)return;box.innerHTML=meds.map((m,i)=>`<div class="med ${m.done?'done':''}" onclick="toggleMed(${i})"><div class="med-ic">${m.icon}</div><div><div class="med-n">${L(m.n)}</div><div class="med-d">${L(m.w)}</div></div><div class="med-ck">${m.done?'✓':''}</div></div>`).join('');const done=meds.filter(m=>m.done).length;document.getElementById('tx-count').textContent=done;document.getElementById('home-tx').textContent=done+'/'+meds.length;}
+function toggleMed(i){meds[i].done=!meds[i].done;renderTx();}
+function renderStore(){const box=document.getElementById('store-list');if(!box)return;box.innerHTML=STORE.map(p=>`<div class="prod"><div class="prod-ic">${p.icon}</div><div><div class="prod-n">${L(p.n)}</div><div class="prod-d">${L(p.d)}</div><div class="prod-p">${p.price}</div></div><button class="prod-add" onclick="toast('toast.store')">${t('tx.add')}</button></div>`).join('');}
+
+/* recordatorios + push */
+let reminders=[
+ {g:'comidas',ic:'🌅',c:'e-diet',n:{es:'Desayuno',en:'Breakfast'},time:'08:00',on:true,goto:'plan',sub:'dieta',body:{es:'Tostada con aguacate y huevo',en:'Avocado toast with egg'}},
+ {g:'comidas',ic:'🥪',c:'e-diet',n:{es:'Media mañana',en:'Mid-morning'},time:'11:30',on:true,goto:'plan',sub:'dieta',body:{es:'Pieza de fruta + un puñado de frutos secos',en:'A fruit + a handful of nuts'}},
+ {g:'comidas',ic:'🥗',c:'e-diet',n:{es:'Comida',en:'Lunch'},time:'14:00',on:true,goto:'plan',sub:'dieta',body:{es:'Bowl de quinoa, pollo y aguacate',en:'Quinoa bowl with chicken & avocado'}},
+ {g:'comidas',ic:'🍎',c:'e-diet',n:{es:'Merienda',en:'Snack'},time:'17:30',on:true,goto:'plan',sub:'dieta',body:{es:'Yogur de coco con frutos rojos',en:'Coconut yogurt with berries'}},
+ {g:'comidas',ic:'🌙',c:'e-diet',n:{es:'Cena',en:'Dinner'},time:'21:00',on:true,goto:'plan',sub:'dieta',body:{es:'Salmón con brócoli y boniato',en:'Salmon with broccoli & sweet potato'}},
+ {g:'ejercicio',ic:'🏃',c:'e-ex',n:{es:'Rutina de ejercicio',en:'Workout'},time:'18:00',on:true,goto:'plan',sub:'ejercicio',body:{es:'Tren inferior + cardio · 35 min',en:'Lower body + cardio · 35 min'}},
+ {g:'tratamiento',ic:'🦠',c:'e-tx',n:{es:'Probiótico',en:'Probiotic'},time:'07:45',on:true,goto:'plan',sub:'tratamiento',body:{es:'1 sobre en ayunas',en:'1 sachet on an empty stomach'}},
+ {g:'tratamiento',ic:'🐟',c:'e-tx',n:{es:'Omega-3',en:'Omega-3'},time:'08:30',on:true,goto:'plan',sub:'tratamiento',body:{es:'1 cápsula con el desayuno',en:'1 capsule with breakfast'}},
+ {g:'tratamiento',ic:'🌙',c:'e-tx',n:{es:'Magnesio',en:'Magnesium'},time:'22:00',on:false,goto:'plan',sub:'tratamiento',body:{es:'1 cápsula antes de dormir',en:'1 capsule before bed'}},
+ {g:'agua',ic:'💧',c:'e-ex',n:{es:'Recordatorio de agua',en:'Water reminder'},time:'cada 2h',on:true,goto:'home',sub:null,body:{es:'Bebe un vaso de agua',en:'Drink a glass of water'}}
+];
+function renderReminders(){
+  const box=document.getElementById('rem-list');if(!box)return;
+  const groups=['comidas','ejercicio','tratamiento','agua'];
+  box.innerHTML=groups.map(g=>{
+    const items=reminders.filter(r=>r.g===g);if(!items.length)return '';
+    return `<div class="slbl" style="margin-top:6px;"><span>${t('rem.g.'+g)}</span></div>`+items.map(r=>{
+      const idx=reminders.indexOf(r);
+      return `<div class="rem ${r.on?'':'off'}"><div class="rem-ic ${r.c}">${r.ic}</div><div style="flex:1;min-width:0;"><div class="rem-n">${L(r.n)}</div><div class="rem-b">${L(r.body)}</div></div><div class="rem-time">${r.time}</div><div class="sw ${r.on?'on':''}" onclick="toggleRem(${idx})"></div></div>`;
+    }).join('');
+  }).join('');
+}
+function toggleRem(i){reminders[i].on=!reminders[i].on;renderReminders();if(reminders[i].on)pushNotif(reminders[i]);}
+let remDemoed=false;
+function openReminders(){go('recordatorios');renderReminders();if(!remDemoed){remDemoed=true;setTimeout(demoPush,1200);}}
+
+/* check-in matutino: registro de adherencia de ayer */
+const CI_TASKS=[
+ {ic:'🌅',n:{es:'Desayuno',en:'Breakfast'},done:true},
+ {ic:'🥪',n:{es:'Media mañana',en:'Mid-morning'},done:true},
+ {ic:'🥗',n:{es:'Comida',en:'Lunch'},done:true},
+ {ic:'🍎',n:{es:'Merienda',en:'Snack'},done:false},
+ {ic:'🌙',n:{es:'Cena',en:'Dinner'},done:true},
+ {ic:'🏃',n:{es:'Ejercicio (paseo o rutina)',en:'Exercise (walk or routine)'},done:true},
+ {ic:'💊',n:{es:'Tratamiento del día',en:'Daily treatment'},done:false},
+ {ic:'💧',n:{es:'Objetivo de agua',en:'Water goal'},done:true}
+];
+let ciMood=3, ciStreak=12;
+const CI_WEEK=[100,80,90,70,100,90];
+function renderCheckin(){
+  const box=document.getElementById('ci-list');if(!box)return;
+  box.innerHTML=CI_TASKS.map((t,i)=>`<div class="task ${t.done?'done':''}" onclick="toggleTask(${i})"><span class="tk-ic">${t.ic}</span><span class="tk-n">${L(t.n)}</span><span class="tk-ck">${t.done?'✓':''}</span></div>`).join('');
+}
+function toggleTask(i){CI_TASKS[i].done=!CI_TASKS[i].done;renderCheckin();}
+function setMood(m){ciMood=m;document.querySelectorAll('#ci-moods .mood').forEach(el=>el.classList.toggle('on',+el.dataset.m===m));}
+function openCheckin(){go('checkin');renderCheckin();document.getElementById('ci-form').style.display='';document.getElementById('ci-done').style.display='none';}
+function saveCheckin(){
+  const done=CI_TASKS.filter(t=>t.done).length, pct=Math.round(done/CI_TASKS.length*100);
+  ciStreak++;
+  document.getElementById('ci-pct').textContent=pct+'%';
+  document.getElementById('ci-ring-c').setAttribute('stroke-dasharray',(pct/100*94)+' 94');
+  document.getElementById('ci-streak').textContent=ciStreak;
+  document.getElementById('ci-msg').textContent= pct>=80? t('ci.msg.great') : pct>=50? t('ci.msg.good') : t('ci.msg.up');
+  const last7=CI_WEEK.concat([pct]).slice(-7);
+  const dl=(currentLang==='es')?['L','M','X','J','V','S','D']:['M','T','W','T','F','S','S'];
+  document.getElementById('ci-week').innerHTML=last7.map((v,i)=>{const cls=v>=80?'full':v>=50?'mid':'';return `<div class="wd"><div class="wdot ${cls}">${v>=50?'✓':''}</div><div class="wdl">${dl[i]||''}</div></div>`;}).join('');
+  document.getElementById('ci-form').style.display='none';
+  document.getElementById('ci-done').style.display='';
+  document.getElementById('s-checkin').scrollTop=0;
+  try{if(navigator.vibrate)navigator.vibrate(30);}catch(e){}
+}
+function demoPush(){pushNotif({g:'comidas',ic:'🥗',n:{es:'Comida · 14:00',en:'Lunch · 2:00 PM'},body:{es:'Bowl de quinoa, pollo y aguacate',en:'Quinoa bowl with chicken & avocado'},goto:'plan',sub:'dieta'});}
+let pushTimer;
+function pushNotif(r){
+  const p=document.getElementById('push');if(!p)return;
+  document.getElementById('push-ic').textContent=r.ic;
+  document.getElementById('push-t').textContent=t('push.title.'+r.g);
+  document.getElementById('push-m').textContent=L(r.n)+(r.body?(' · '+L(r.body)):'');
+  p.onclick=function(){hidePush();go(r.goto);if(r.sub){if(r.goto==='plan')setPlanSub(r.sub);else if(r.goto==='cocina')setSub(r.sub);}};
+  p.classList.add('show');
+  try{if(navigator.vibrate)navigator.vibrate(40);}catch(e){}
+  clearTimeout(pushTimer);pushTimer=setTimeout(hidePush,4500);
+}
+function hidePush(){const p=document.getElementById('push');if(p)p.classList.remove('show');}
+
+/* chat */
+function addMsg(html,self){const box=document.getElementById('chat-msgs');const row=document.createElement('div');row.className='mrow'+(self?' self':'');row.innerHTML=(self?'':'<div class="msndr">ALMA</div>')+'<div class="msg '+(self?'um':'am')+'">'+html+'</div>';box.appendChild(row);box.scrollTop=box.scrollHeight;}
+function sendMsg(){const inp=document.getElementById('cinp');const v=(inp.value||'').trim();if(!v)return;addMsg(v,true);inp.value='';setTimeout(()=>addMsg(t('chat.reply'),false),650);}
+
+document.addEventListener('click',e=>{const d=e.target.closest('.daysel .day');if(d){document.querySelectorAll('.daysel .day').forEach(x=>x.classList.remove('on'));d.classList.add('on');}const c=e.target.closest('.csug .cp');if(c){const inp=document.getElementById('cinp');inp.value=c.textContent;sendMsg();}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='cinp')sendMsg();});
+function tick(){const d=new Date();const c=document.getElementById('clock');if(c)c.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+document.addEventListener('DOMContentLoaded',()=>{recetasShown=true;applyLang();updCounts();tick();setInterval(tick,30000);});
+</script>
+</body>
+</html>
