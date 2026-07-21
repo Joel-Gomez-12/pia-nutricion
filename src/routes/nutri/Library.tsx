@@ -57,10 +57,11 @@ interface RecipeForm {
   kcal: string
   protein_g: string
   tags: string[]
+  advice: string
 }
 const EMPTY_RECIPE: RecipeForm = {
   name: '', description: '', prep_time: '', difficulty: '',
-  ingredientsText: '', stepsText: '', kcal: '', protein_g: '', tags: [],
+  ingredientsText: '', stepsText: '', kcal: '', protein_g: '', tags: [], advice: '',
 }
 
 interface TipForm {
@@ -200,6 +201,7 @@ export function NutriLibrary() {
       kcal: r.kcal?.toString() ?? '',
       protein_g: r.protein_g?.toString() ?? '',
       tags: [...r.tags],
+      advice: r.advice ?? '',
     })
     setSaveError(null); setShowRecipeModal(true)
   }
@@ -217,6 +219,7 @@ export function NutriLibrary() {
       kcal: recipeForm.kcal ? Number(recipeForm.kcal) : null,
       protein_g: recipeForm.protein_g ? Number(recipeForm.protein_g) : null,
       tags: recipeForm.tags,
+      advice: recipeForm.advice.trim() || null,
     }
     const { error } = recipeForm.id
       ? await supabase.from('professional_recipes').update(payload).eq('id', recipeForm.id)
@@ -670,6 +673,18 @@ export function NutriLibrary() {
                     onChange={e => setRecipeForm(f => ({ ...f, protein_g: e.target.value }))}
                   />
                 </div>
+              </div>
+
+              <div className="form-field">
+                <label className="form-label">
+                  Consejo para el paciente
+                  <span className="form-label-hint"> (opcional)</span>
+                </label>
+                <textarea className="form-input" rows={3} style={{ resize: 'vertical' }}
+                  placeholder="Ej. Acompaña esta receta con un vaso de agua templada 10 minutos antes de comer."
+                  value={recipeForm.advice}
+                  onChange={e => setRecipeForm(f => ({ ...f, advice: e.target.value }))}
+                />
               </div>
 
               <div className="form-field">
